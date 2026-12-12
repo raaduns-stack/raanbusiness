@@ -59,3 +59,11 @@
 - Routed Europe and Southeast Asia to preselected Get Started form regions and Africa to `/africa/`.
 - Added a worldwide-other-jurisdictions callout routed to the existing form with `region=Other`.
 - Browser-tested desktop, tablet and two mobile widths, regional images, links, form preselection, overflow and JavaScript/network errors.
+
+
+## 2026-12-12 — Full-width responsive market pathways
+
+- Expanded the International market pathways section to the full viewport width rather than the constrained WordPress content column.
+- Set responsive desktop, tablet and mobile card layouts with balanced gutters.
+- Kept the viewport breakout scoped to the International section; no global zoom or shared market CSS changes.
+- Browser-tested eight viewport widths from 320px through 1728px; verified no horizontal overflow, JavaScript errors or failed requests.
