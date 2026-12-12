@@ -11,6 +11,13 @@ add_action( 'wp_head', function () {
     if ( is_admin() || ! $is_nigeria_route ) return;
     ?>
     <style id="raan-nigeria-shared-header-layout">
+      /* Cancel the legacy 85% document zoom on Nigeria mobile pages only.
+         The inherited scale was shrinking the complete header to 85% of the viewport. */
+      @media (max-width: 767px) {
+        html:has(body.raan-nigeria-market-page) {
+          zoom: 1 !important;
+        }
+      }
       /* Visual refinement only: preserve Elementor's container, columns, flex and grid layout. */
       .ekit-template-content-header .elementor-1687 .elementor-element-4a20b8a9{
         background-color:#102b4c!important;
