@@ -100,3 +100,8 @@ The `#ri-markets` section in `raan-international-market.php` renders visual card
 
 
 The International `#ri-markets` section uses a scoped full-viewport breakout from the WordPress constrained content column. Its inner `.ri-wrap` remains bounded and responsive. Desktop uses three columns, tablet two columns with a full-width final card, and mobile one column. The CSS accounts for the existing root-level `0.85` zoom only within this section; it does not change global zoom or shared page styles.
+
+
+## International hands-on expansion approach section
+
+The `#ri-process` section in `raan-international-market.php` uses a scoped full-viewport layout: a practical/results-focused explanatory panel with a decorative SVG world map, four image-led process cards (Validate, Localise, Establish, Scale), and a navy differentiator banner. Card imagery reuses local 2026/09 media-library assets. Card CTAs route to the existing `/international/get-started/` form. Desktop uses a left intro column beside a two-by-two card grid; tablet stacks the intro above two columns; mobile stacks all cards and the differentiator content. All CSS remains scoped to `#raan-international`.
