@@ -42,7 +42,7 @@ add_action('wp_head', function() {
     if (!raan_intl_is_route()) return;
     ?>
     <style id="raan-international-market">
-    #raan-international{--navy:#102b4c;--gold:#e99a22;--ink:#172b43;--muted:#65758a;color:var(--ink);font-family:inherit;overflow:hidden}
+    #raan-international{--navy:#102b4c;--gold:#e99a22;--ink:#172b43;--muted:#65758a;color:var(--ink);font-family:inherit;overflow:visible}
     #raan-international *{box-sizing:border-box}#raan-international a{text-decoration:none}
     #raan-international .ri-wrap{width:min(1180px,calc(100% - 48px));margin:auto}
     #raan-international h1,#raan-international h2,#raan-international h3{color:var(--navy);letter-spacing:-.035em}
