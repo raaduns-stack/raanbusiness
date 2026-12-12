@@ -4,10 +4,99 @@
  * Description: Scoped visual refinement for the isolated Nigeria header; preserves Elementor's native responsive layout.
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
+
+
+/** Recursively detect a photographic/slide/video background in one Elementor section. */
+function raan_nigeria_header_element_has_image_background( $element ) {
+    if ( ! is_array( $element ) ) {
+        return false;
+    }
+
+    $settings = isset( $element['settings'] ) && is_array( $element['settings'] )
+        ? $element['settings']
+        : array();
+
+    foreach ( array( 'background_image', 'background_overlay_image' ) as $image_key ) {
+        if ( ! empty( $settings[ $image_key ]['url'] ) || ! empty( $settings[ $image_key ]['id'] ) ) {
+            return true;
+        }
+    }
+
+    if ( ! empty( $settings['background_slideshow_gallery'] ) && is_array( $settings['background_slideshow_gallery'] ) ) {
+        return true;
+    }
+
+    if ( ! empty( $settings['background_video_link'] ) || ! empty( $settings['background_video_url'] ) ) {
+        return true;
+    }
+
+    if ( ! empty( $element['elements'] ) && is_array( $element['elements'] ) ) {
+        foreach ( $element['elements'] as $child ) {
+            if ( raan_nigeria_header_element_has_image_background( $child ) ) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+/** Only the opening Elementor section determines whether the shared header overlays a hero. */
+function raan_nigeria_page_has_opening_image_hero( $page_id ) {
+    $raw = get_post_meta( (int) $page_id, '_elementor_data', true );
+    if ( ! is_string( $raw ) || '' === $raw ) {
+        return false;
+    }
+
+    $elements = json_decode( $raw, true );
+    if ( ! is_array( $elements ) ) {
+        return false;
+    }
+
+    foreach ( $elements as $element ) {
+        if ( ! is_array( $element ) ) {
+            continue;
+        }
+
+        $type = isset( $element['elType'] ) ? $element['elType'] : '';
+        if ( '' !== $type && ! in_array( $type, array( 'section', 'container' ), true ) ) {
+            continue;
+        }
+
+        return raan_nigeria_header_element_has_image_background( $element );
+    }
+
+    return false;
+}
+
+/** Add a shared presentation class to every published page in the Nigeria market. */
+function raan_nigeria_header_context_body_class( $classes ) {
+    if ( ! is_page() ) {
+        return $classes;
+    }
+
+    $page_id = (int) get_queried_object_id();
+    if ( ! $page_id ) {
+        return $classes;
+    }
+
+    $page_path = get_page_uri( $page_id );
+    if ( ! is_string( $page_path ) || ( 'africa' !== $page_path && 0 !== strpos( $page_path, 'africa/' ) ) ) {
+        return $classes;
+    }
+
+    $presentation_class = raan_nigeria_page_has_opening_image_hero( $page_id )
+        ? 'raan-nigeria-header-image-hero'
+        : 'raan-nigeria-header-solid';
+
+    $classes[] = $presentation_class;
+    return array_values( array_unique( $classes ) );
+}
+add_filter( 'body_class', 'raan_nigeria_header_context_body_class', 20 );
 add_action( 'wp_head', function () {
     $request_path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
     $request_path = is_string( $request_path ) ? untrailingslashit( $request_path ) : '/';
-    $is_nigeria_route = '/nigeria' === $request_path || 0 === strpos( $request_path, '/nigeria/' );
+    $is_nigeria_route = in_array( $request_path, array( '/nigeria', '/africa' ), true ) || 0 === strpos( $request_path, '/nigeria/' ) || 0 === strpos( $request_path, '/africa/' );
     if ( is_admin() || ! $is_nigeria_route ) return;
     ?>
     <style id="raan-nigeria-shared-header-layout">
@@ -17,7 +106,41 @@ add_action( 'wp_head', function () {
         html:has(body.raan-nigeria-market-page) {
           zoom: 1 !important;
         }
+
+        /* Force the complete Nigeria page canvas to the emulated mobile viewport.
+           Keep every wrapper inside the viewport; do not shrink the document to a percentage width. */
+        html:has(body.raan-nigeria-market-page),
+        body.raan-nigeria-market-page,
+        body.raan-nigeria-market-page #content,
+        body.raan-nigeria-market-page .page-content,
+        body.raan-nigeria-market-page .elementor-1689,
+        body.raan-nigeria-market-page .ekit-template-content-header,
+        body.raan-nigeria-market-page .ekit-template-content-footer {
+          box-sizing: border-box !important;
+          width: 100vw !important;
+          max-width: 100vw !important;
+          min-width: 0 !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+        }
+        body.raan-nigeria-market-page .elementor-1689 .elementor-section,
+        body.raan-nigeria-market-page .elementor-1689 .elementor-section > .elementor-container,
+        body.raan-nigeria-market-page .elementor-1689 .elementor-column,
+        body.raan-nigeria-market-page .elementor-1689 .elementor-widget-wrap {
+          box-sizing: border-box !important;
+          width: 100% !important;
+          max-width: 100vw !important;
+          min-width: 0 !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+        }
+        body.page-id-1689 .elementor-1689 > .elementor-section.elementor-element-3fe76f1f {
+          width: 100vw !important;
+          max-width: 100vw !important;
+          min-width: 100vw !important;
+        }
       }
+      /* raan-nigeria-mobile-viewport-full-width-20261212 */
       /* Visual refinement only: preserve Elementor's container, columns, flex and grid layout. */
       .ekit-template-content-header .elementor-1687 .elementor-element-4a20b8a9{
         background-color:#102b4c!important;
@@ -244,8 +367,9 @@ add_action( 'wp_head', function () {
         font-size:15px;
         transition:color .2s ease,background-color .2s ease;
       }
-      /* Nigeria Get Started: use a solid navigation row above the custom intake hero. */
-      body.page-id-1844 .ekit-template-content-header .elementor-1687 .elementor-element-c076a11{
+      /* raan-nigeria-header-context-aware: solid navigation when the page has no opening photographic hero. */
+      body.raan-nigeria-header-solid .ekit-template-content-header .elementor-1687 .elementor-element-4a20b8a9,
+      body.raan-nigeria-header-solid .ekit-template-content-header .elementor-1687 .elementor-element-c076a11{
         margin-top:0!important;
         margin-bottom:0!important;
         background-color:#102b4c!important;
@@ -253,10 +377,11 @@ add_action( 'wp_head', function () {
         position:relative!important;
         z-index:99990!important;
       }
-      body.page-id-1844 .ekit-template-content-header .elementor-1687 .elementor-element-c076a11 > .elementor-container{
+      body.raan-nigeria-header-solid .ekit-template-content-header .elementor-1687 .elementor-element-c076a11 > .elementor-container{
         min-height:92px;
       }
-      body.page-id-1844 .raan-gs{
+      /* The intake form keeps its own deliberate breathing room below the normal-flow header. */
+      body.raan-nigeria-header-solid .raan-gs{
         margin-top:48px!important;
       }
 

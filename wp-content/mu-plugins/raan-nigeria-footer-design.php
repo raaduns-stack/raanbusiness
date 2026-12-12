@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 add_filter( 'body_class', function ( $classes ) {
     $request_path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
     $request_path = is_string( $request_path ) ? untrailingslashit( $request_path ) : '/';
-    if ( '/nigeria' === $request_path || 0 === strpos( $request_path, '/nigeria/' ) ) {
+    if ( '/africa' === $request_path || 0 === strpos( $request_path, '/africa/' ) ) {
         $classes[] = 'raan-nigeria-market-page';
     }
     return $classes;
@@ -17,7 +17,7 @@ add_filter( 'body_class', function ( $classes ) {
 add_action( 'wp_head', function () {
     $request_path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
     $request_path = is_string( $request_path ) ? untrailingslashit( $request_path ) : '/';
-    $is_nigeria_route = '/nigeria' === $request_path || 0 === strpos( $request_path, '/nigeria/' );
+    $is_nigeria_route = '/africa' === $request_path || 0 === strpos( $request_path, '/africa/' );
     if ( is_admin() || ! $is_nigeria_route ) { return; }
     ?>
     <style id="raan-nigeria-footer-design">

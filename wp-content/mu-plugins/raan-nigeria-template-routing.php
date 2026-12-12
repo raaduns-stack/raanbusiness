@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Raan Nigeria Template Routing
- * Description: Selects isolated ElementsKit header/footer templates on /nigeria/ routes only.
+ * Description: Selects isolated ElementsKit header/footer templates on /africa/ routes only.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -11,7 +11,7 @@ add_filter( 'upload_dir', function ( $uploads ) {
     $request_path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
     $request_path = is_string( $request_path ) ? untrailingslashit( $request_path ) : '/';
 
-    if ( '/nigeria' !== $request_path && 0 !== strpos( $request_path, '/nigeria/' ) ) {
+    if ( '/africa' !== $request_path && 0 !== strpos( $request_path, '/africa/' ) ) {
         return $uploads;
     }
 
@@ -28,7 +28,7 @@ add_filter( 'upload_dir', function ( $uploads ) {
 add_filter( 'wp_calculate_image_srcset', function ( $sources ) {
     $request_path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
     $request_path = is_string( $request_path ) ? untrailingslashit( $request_path ) : '/';
-    if ( '/nigeria' !== $request_path && 0 !== strpos( $request_path, '/nigeria/' ) ) {
+    if ( '/africa' !== $request_path && 0 !== strpos( $request_path, '/africa/' ) ) {
         return $sources;
     }
     foreach ( $sources as &$source ) {
@@ -43,7 +43,7 @@ add_filter( 'wp_calculate_image_srcset', function ( $sources ) {
 add_filter( 'wp_get_attachment_image_attributes', function ( $attr ) {
     $request_path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
     $request_path = is_string( $request_path ) ? untrailingslashit( $request_path ) : '/';
-    if ( '/nigeria' !== $request_path && 0 !== strpos( $request_path, '/nigeria/' ) ) {
+    if ( '/africa' !== $request_path && 0 !== strpos( $request_path, '/africa/' ) ) {
         return $attr;
     }
     foreach ( array( 'src', 'srcset' ) as $key ) {
@@ -58,7 +58,7 @@ add_filter( 'wp_get_attachment_image_attributes', function ( $attr ) {
 add_action( 'template_redirect', function () {
     $request_path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
     $request_path = is_string( $request_path ) ? untrailingslashit( $request_path ) : '/';
-    if ( '/nigeria' !== $request_path && 0 !== strpos( $request_path, '/nigeria/' ) ) {
+    if ( '/africa' !== $request_path && 0 !== strpos( $request_path, '/africa/' ) ) {
         return;
     }
     ob_start( function ( $html ) {
@@ -68,7 +68,7 @@ add_action( 'template_redirect', function () {
 
 add_filter( 'redirect_canonical', function ( $redirect_url, $requested_url ) {
     $path = wp_parse_url( $requested_url, PHP_URL_PATH );
-    if ( '/nigeria' === untrailingslashit( (string) $path ) ) {
+    if ( '/africa' === untrailingslashit( (string) $path ) ) {
         return false;
     }
     return $redirect_url;
@@ -82,7 +82,7 @@ add_action( 'wp', function () {
     $request_path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
     $request_path = is_string( $request_path ) ? untrailingslashit( $request_path ) : '/';
 
-    if ( '/nigeria' !== $request_path && 0 !== strpos( $request_path, '/nigeria/' ) ) {
+    if ( '/africa' !== $request_path && 0 !== strpos( $request_path, '/africa/' ) ) {
         return;
     }
 
@@ -169,10 +169,10 @@ add_filter( 'post_link', function ( $permalink, $post ) {
     }
     $request_path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
     $request_path = is_string( $request_path ) ? untrailingslashit( $request_path ) : '/';
-    if ( '/nigeria/insights' !== $request_path ) {
+    if ( '/africa/insights' !== $request_path ) {
         return $permalink;
     }
-    $nigeria_copy = get_page_by_path( 'nigeria/' . $post->post_name, OBJECT, 'page' );
+    $nigeria_copy = get_page_by_path( 'africa/' . $post->post_name, OBJECT, 'page' );
     if ( ! $nigeria_copy || 1689 !== (int) $nigeria_copy->post_parent || 'publish' !== $nigeria_copy->post_status ) {
         return $permalink;
     }
@@ -730,7 +730,7 @@ add_action( 'wp_footer', function () {
                     '<button type="button" class="raan-sx-tab" data-service-index="0" aria-pressed="true"><span class="raan-sx-number">01</span><span><span class="raan-sx-tab-title">Business Formation</span><span class="raan-sx-tab-sub">Build on the right foundation</span></span><span class="raan-sx-arrow" aria-hidden="true">↗</span></button>' +
                     '<button type="button" class="raan-sx-tab" data-service-index="1" aria-pressed="false"><span class="raan-sx-number">02</span><span><span class="raan-sx-tab-title">Regulatory &amp; Compliance</span><span class="raan-sx-tab-sub">Operate with confidence</span></span><span class="raan-sx-arrow" aria-hidden="true">↗</span></button>' +
                     '<button type="button" class="raan-sx-tab" data-service-index="2" aria-pressed="false"><span class="raan-sx-number">03</span><span><span class="raan-sx-tab-title">Tax Audit &amp; Advisory</span><span class="raan-sx-tab-sub">Make informed tax decisions</span></span><span class="raan-sx-arrow" aria-hidden="true">↗</span></button>' +
-                    '<div class="raan-sx-detail" aria-live="polite"><h3 id="raan-sx-detail-title">Build your business on the right foundation.</h3><p id="raan-sx-detail-copy">We help entrepreneurs and companies register and structure their businesses properly, ensuring legal compliance and setting a strong foundation for growth.</p><a class="raan-sx-link" id="raan-sx-detail-link" href="https://raanbusiness.com/nigeria/business-formation/">Explore this service <span aria-hidden="true">↗</span></a></div>' +
+                    '<div class="raan-sx-detail" aria-live="polite"><h3 id="raan-sx-detail-title">Build your business on the right foundation.</h3><p id="raan-sx-detail-copy">We help entrepreneurs and companies register and structure their businesses properly, ensuring legal compliance and setting a strong foundation for growth.</p><a class="raan-sx-link" id="raan-sx-detail-link" href="https://raanbusiness.com/africa/business-formation/">Explore this service <span aria-hidden="true">↗</span></a></div>' +
                   '</div>' +
                   '<div class="raan-sx-visual is-embedded-art" aria-live="polite">' +
                     '<img class="raan-sx-image" src="https://raanbusiness.com/wp-content/uploads/2026/12/nigeria-service-business-formation.webp" alt="Business professionals working together on business formation" loading="lazy" decoding="async">' +
@@ -749,21 +749,21 @@ add_action( 'wp_footer', function () {
                 description: 'We help entrepreneurs and companies register and structure their businesses properly, ensuring legal compliance and setting a strong foundation for growth.',
                 image: 'https://raanbusiness.com/wp-content/uploads/2026/12/nigeria-service-business-formation.webp',
                 alt: 'Business professionals working together on business formation',
-                url: 'https://raanbusiness.com/nigeria/business-formation/'
+                url: 'https://raanbusiness.com/africa/business-formation/'
               },
               {
                 title: 'Navigate regulation with confidence.',
                 description: 'We guide businesses through industry-specific regulations, helping them obtain required approvals, licenses, and documentation to operate legally and avoid penalties.',
                 image: 'https://raanbusiness.com/wp-content/uploads/2026/09/2.png',
                 alt: 'Professional business team discussing regulatory compliance',
-                url: 'https://raanbusiness.com/nigeria/ncc-licensing-regulatory-support/'
+                url: 'https://raanbusiness.com/africa/ncc-licensing-regulatory-support/'
               },
               {
                 title: 'Make better decisions with clear tax guidance.',
                 description: 'We provide expert tax planning, advisory, and compliance services, helping businesses reduce liabilities, meet obligations, and maximize financial efficiency legally.',
                 image: 'https://raanbusiness.com/wp-content/uploads/2026/09/19.png',
                 alt: 'Business professionals reviewing tax and advisory information',
-                url: 'https://raanbusiness.com/nigeria/tax-advisory/'
+                url: 'https://raanbusiness.com/africa/tax-advisory/'
               }
             ];
 
@@ -1378,7 +1378,7 @@ add_action( 'wp_head', function () {
 add_action( 'wp_head', function () {
     $request_path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
     $request_path = is_string( $request_path ) ? untrailingslashit( $request_path ) : '/';
-    $is_nigeria_route = '/nigeria' === $request_path || 0 === strpos( $request_path, '/nigeria/' );
+    $is_nigeria_route = '/africa' === $request_path || 0 === strpos( $request_path, '/africa/' );
     if ( is_admin() || ! $is_nigeria_route ) {
         return;
     }
@@ -1876,7 +1876,7 @@ add_action( 'wp_head', function () {
 add_action( 'wp_footer', function () {
     $request_path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
     $request_path = is_string( $request_path ) ? untrailingslashit( $request_path ) : '/';
-    $is_nigeria_route = '/nigeria' === $request_path || 0 === strpos( $request_path, '/nigeria/' );
+    $is_nigeria_route = '/africa' === $request_path || 0 === strpos( $request_path, '/africa/' );
     if ( is_admin() || ! $is_nigeria_route ) {
         return;
     }

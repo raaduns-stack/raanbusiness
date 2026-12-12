@@ -28,7 +28,7 @@ The homepage is routed using Cloudflare's `CF-IPCountry` request header and the 
 
 | Market | URL |
 |---|---|
-| Africa | `/nigeria/` (retained as the canonical path by CTO decision) |
+| Africa | `/africa/` |
 | United States | `/us/` |
 | International | `/international/` |
 

@@ -9,40 +9,28 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Convert a Cloudflare ISO country code to one of the site's existing markets.
- *
- * The Africa market intentionally retains the established /nigeria/ URL until
- * its content and URL migration is approved separately.
  */
 function raan_cloudflare_market_for_country( $country_code ) {
     $country_code = strtoupper( preg_replace( '/[^A-Z]/i', '', (string) $country_code ) );
+    if ( 'US' === $country_code ) return 'us';
 
-    if ( 'US' === $country_code ) {
-        return 'us';
-    }
-
-    // 54 African countries, plus African territories commonly geolocated separately.
+    // African countries and commonly separately geolocated African territories.
     $africa_country_codes = array(
         'DZ', 'AO', 'BJ', 'BW', 'BF', 'BI', 'CV', 'CM', 'CF', 'TD',
         'KM', 'CG', 'CD', 'CI', 'DJ', 'EG', 'GQ', 'ER', 'SZ', 'ET',
         'GA', 'GM', 'GH', 'GN', 'GW', 'KE', 'LS', 'LR', 'LY', 'MG',
         'MW', 'ML', 'MR', 'MU', 'MA', 'MZ', 'NA', 'NE', 'NG', 'RW',
         'ST', 'SN', 'SC', 'SL', 'SO', 'ZA', 'SS', 'SD', 'TZ', 'TG',
-        'TN', 'UG', 'ZM', 'ZW',
-        'EH', 'RE', 'SH', 'YT',
+        'TN', 'UG', 'ZM', 'ZW', 'EH', 'RE', 'SH', 'YT',
     );
-
-    if ( in_array( $country_code, $africa_country_codes, true ) ) {
-        return 'nigeria';
-    }
-
-    return 'international';
+    return in_array( $country_code, $africa_country_codes, true ) ? 'africa' : 'international';
 }
 
 /**
  * Resolve market preference. Only values written by the existing selector are accepted.
  */
 function raan_cloudflare_resolve_market() {
-    $valid_markets = array( 'nigeria', 'us', 'international' );
+    $valid_markets = array( 'africa', 'us', 'international' );
 
     if ( isset( $_COOKIE['raan_market'] ) ) {
         $cookie_market = sanitize_key( wp_unslash( $_COOKIE['raan_market'] ) );
@@ -87,7 +75,7 @@ function raan_cloudflare_route_root_homepage() {
     }
 
     $market_paths = array(
-        'nigeria'       => '/nigeria/',
+        'africa'        => '/africa/',
         'us'            => '/us/',
         'international' => '/international/',
     );
@@ -118,3 +106,34 @@ function raan_cloudflare_route_root_homepage() {
     exit;
 }
 add_action( 'template_redirect', 'raan_cloudflare_route_root_homepage', 0 );
+
+/**
+ * Permanently redirect the former Africa market path to its new canonical path.
+ * The remainder of the path and query string are preserved.
+ */
+function raan_redirect_legacy_nigeria_market_path() {
+    if ( is_admin() || wp_doing_ajax() || wp_doing_cron()
+        || ( defined( 'REST_REQUEST' ) && REST_REQUEST )
+        || ( defined( 'WP_CLI' ) && WP_CLI ) ) return;
+
+    $method = strtoupper( $_SERVER['REQUEST_METHOD'] ?? 'GET' );
+    if ( ! in_array( $method, array( 'GET', 'HEAD' ), true ) ) return;
+
+    $request_uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/';
+    $request_path = wp_parse_url( $request_uri, PHP_URL_PATH );
+    if ( ! is_string( $request_path ) || ! preg_match( '#^/nigeria(?:/|$)#', $request_path ) ) return;
+
+    $new_path = preg_replace( '#^/nigeria(?=/|$)#', '/africa', $request_path );
+    if ( '/africa' === $new_path ) $new_path = '/africa/';
+
+    $destination = set_url_scheme( home_url( $new_path ), 'https' );
+    $query_string = wp_parse_url( $request_uri, PHP_URL_QUERY );
+    if ( is_string( $query_string ) && '' !== $query_string ) {
+        $query_args = array();
+        parse_str( $query_string, $query_args );
+        if ( is_array( $query_args ) && ! empty( $query_args ) ) $destination = add_query_arg( $query_args, $destination );
+    }
+    wp_safe_redirect( $destination, 301, 'RaaDuns Africa URL Migration' );
+    exit;
+}
+add_action( 'template_redirect', 'raan_redirect_legacy_nigeria_market_path', 1 );

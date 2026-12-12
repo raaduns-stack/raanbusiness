@@ -52,6 +52,8 @@ WordPress core, third-party plugins, and installed themes are excluded from this
 6. If no valid saved market exists, the country is mapped to a market and the visitor is redirected using HTTP 302.
 7. The redirect is marked non-cacheable and varies by `Cookie` and `CF-IPCountry`.
 
+The Africa market is canonical at /africa/; legacy /nigeria/ paths permanently redirect to the equivalent Africa path.
+
 The router deliberately does not re-route requests already on a market path. Admin, AJAX, cron, REST, preview, WP-CLI and non-GET/HEAD requests are excluded.
 
 ## Infrastructure facts

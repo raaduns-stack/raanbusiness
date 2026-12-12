@@ -76,13 +76,13 @@ body.raan-nigeria-article-page .ekit-template-content-header .elementor-1687 .el
 
 
 <main class="raan-article-shell" id="main-content">
-  <nav class="raan-article-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo esc_url( home_url( '/nigeria/' ) ); ?>">Home</a> / <a href="<?php echo esc_url( home_url( '/nigeria/insights/' ) ); ?>">Insights</a> / <span><?php echo esc_html( $title ); ?></span></nav>
+  <nav class="raan-article-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo esc_url( home_url( '/africa/' ) ); ?>">Home</a> / <a href="<?php echo esc_url( home_url( '/africa/insights/' ) ); ?>">Insights</a> / <span><?php echo esc_html( $title ); ?></span></nav>
   <header class="raan-article-hero"><span class="raan-article-kicker">Nigeria Insights</span><h1><?php echo esc_html( $title ); ?></h1><div class="raan-article-meta"><span>Raa Business Solutions</span><span><?php echo esc_html( $date ); ?></span><span><?php echo esc_html( $read_time ); ?> min read</span></div></header>
   <?php if ( $hero ) : ?><figure class="raan-article-cover"><img src="<?php echo esc_url( $hero ); ?>" alt="<?php echo esc_attr( $title ); ?>" fetchpriority="high"></figure><?php endif; ?>
   <div class="raan-article-grid">
     <article class="raan-article-body" itemprop="articleBody"><?php echo $raw; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized with wp_kses_post above. ?></article>
     <?php if ( $toc ) : ?><aside class="raan-article-aside"><div class="raan-article-aside-card"><h2>In this article</h2><ol class="raan-article-toc"><?php foreach ( $toc as $item ) : ?><li><a href="#<?php echo esc_attr( $item['id'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a></li><?php endforeach; ?></ol></div></aside><?php endif; ?>
   </div>
-  <div class="raan-article-cta"><strong>Need professional guidance on doing business in Nigeria?</strong><a href="<?php echo esc_url( home_url( '/nigeria/get-started/' ) ); ?>">Get Started&nbsp; →</a></div>
+  <div class="raan-article-cta"><strong>Need professional guidance on doing business in Nigeria?</strong><a href="<?php echo esc_url( home_url( '/africa/get-started/' ) ); ?>">Get Started&nbsp; →</a></div>
 </main>
 <?php get_footer(); ?>

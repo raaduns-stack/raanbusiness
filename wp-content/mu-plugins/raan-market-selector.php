@@ -1,17 +1,17 @@
 <?php
 /**
  * Plugin Name: Raan Market Selector
- * Description: Persistent manual market selector for Nigeria, United States and International.
+ * Description: Persistent manual market selector for Africa, United States and International.
  */
 defined( 'ABSPATH' ) || exit;
 
 function raan_current_market_key() {
     $path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
     $path = is_string( $path ) ? untrailingslashit( $path ) : '/';
-    if ( '/nigeria' === $path || 0 === strpos( $path, '/nigeria/' ) ) return 'nigeria';
+    if ( '/africa' === $path || 0 === strpos( $path, '/africa/' ) ) return 'africa';
     if ( '/us' === $path || 0 === strpos( $path, '/us/' ) ) return 'us';
     if ( '/international' === $path || 0 === strpos( $path, '/international/' ) ) return 'international';
-    return 'nigeria'; // Existing root site is the original Nigeria-first homepage until geo-routing is separately implemented.
+    return 'africa'; // Africa is the default market when no market path is detected.
 }
 
 add_action( 'wp_head', function () {
@@ -63,7 +63,7 @@ add_action( 'wp_body_open', function () {
     $markets = array(
         'international' => array( 'label' => 'International', 'code' => 'Global', 'url' => home_url( '/international/' ) ),
         'us' => array( 'label' => 'United States', 'code' => 'US', 'url' => home_url( '/us/' ) ),
-        'nigeria' => array( 'label' => 'Africa', 'code' => 'AF', 'url' => home_url( '/nigeria/' ) ),
+        'africa' => array( 'label' => 'Africa', 'code' => 'AF', 'url' => home_url( '/africa/' ) ),
     );
     ?>
     <div id="raan-market-switcher" aria-expanded="false" data-current="<?php echo esc_attr( $current ); ?>">
