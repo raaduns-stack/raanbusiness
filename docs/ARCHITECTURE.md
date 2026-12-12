@@ -87,3 +87,8 @@ This gate applies to every website change, across all markets. Do not report an 
 `raan-international-market.php` renders the International hero as four accessible slides: global positioning, Europe, Africa and Southeast Asia. Slide backgrounds use locally stored Unsplash images under `wp-content/uploads/2026/12/raan-regional-slides/`; attribution and source URLs are recorded in `docs/INTERNATIONAL-MARKET.md`. The carousel supports manual controls, 6.5-second timed rotation, explicit pause/resume control and visibility pause. Do not implicitly pause on hover/focus or disable autoplay based on reduced-motion preference; visitors can pause explicitly. Keep the carousel and all slide content scoped to the International homepage. Regional primary CTAs pass the selected region to `/international/get-started/?region=...`.
 
 `raan-get-started.php` accepts Europe, Africa, Southeast Asia, United States, International and Other as service-region values. It preselects a valid `region` query parameter in the form and stores the selected value in the existing service-request `region` column; this update does not require a database migration.
+
+
+## International homepage services section
+
+The `#ri-services` section in `raan-international-market.php` displays the six approved service pillars with inline SVG icons, responsive three/two/one-column card layout, and anchors to existing approach/compliance content. The following `ri-proof` band communicates the approved differentiators (practical hands-on support, local relationships, multi-jurisdictional support and a flexible alternative to large consulting engagements). Keep styles scoped to `#raan-international`; do not alter Africa/global templates for this section.
