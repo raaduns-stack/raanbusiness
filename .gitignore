@@ -1,0 +1,56 @@
+# This repository lives at the WordPress document root. Track only explicitly
+# approved RaaDuns source and documentation; ignore the installed WordPress app.
+
+# Ignore all root-level WordPress/core/runtime files by default.
+*
+!/.gitignore
+!/README.md
+!/docs/
+!/docs/*.md
+!/wp-content/
+
+# Allow only the project-owned MU plugins.
+/wp-content/*
+!/wp-content/mu-plugins/
+/wp-content/mu-plugins/*
+!/wp-content/mu-plugins/raan-*.php
+!/wp-content/mu-plugins/templates/
+/wp-content/mu-plugins/templates/*
+!/wp-content/mu-plugins/templates/raan-nigeria-article.php
+
+# Never commit configuration, secrets, user records, database dumps or media.
+wp-config.php
+wp-config-sample.php
+.env
+.env.*
+*.sql
+*.sql.gz
+*.dump
+*.sqlite
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.bak
+*.backup
+*.old
+*.orig
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Explicit WordPress directories and generated state.
+wp-admin/
+wp-includes/
+wp-content/plugins/
+wp-content/themes/
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/bps-backup/
+wp-content/languages/
+wp-content/advanced-cache.php

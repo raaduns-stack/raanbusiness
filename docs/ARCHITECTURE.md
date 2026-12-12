@@ -1,0 +1,67 @@
+# Production Architecture Baseline
+
+**Audited:** 12 December 2026  
+**Website:** https://raanbusiness.com  
+**Production path:** `/var/www/raanbusiness_usr55/data/www/raanbusiness.com`
+
+## Application
+
+The website is a WordPress application. The verified production state at baseline:
+
+| Component | Observed configuration |
+|---|---|
+| WordPress | 7.1.5 |
+| PHP CLI | 8.1.2 |
+| Database | MySQL 8.0.46 |
+| Active theme | Hello Elementor 3.5.1 |
+| Page builder | Elementor 4.2.4 / Elementor Pro 4.0.4 |
+| Header/footer integration | ElementsKit Lite 4.0.2 |
+| Operating system | Ubuntu 22.04 |
+| Hosting control panel | FastPanel |
+| Edge/DNS | Cloudflare |
+
+The PHP CLI version is not proof of the PHP version serving web requests. Verify the website's configured PHP handler before runtime upgrades or compatibility changes.
+
+## Source boundaries
+
+### Git-managed
+
+The project-owned runtime source is implemented as WordPress must-use plugins under `wp-content/mu-plugins/`, with the Nigeria article template under `wp-content/mu-plugins/templates/`.
+
+Only files named `raan-*.php` and the explicitly allow-listed article template are tracked. The third-party BulletProof Security MU utility (`bps-mu-tools.php`) is not project source and remains outside this repository.
+
+### Database-managed
+
+The production database contains WordPress pages, posts, Elementor widget/layout data, menus, options, plugin settings and the Get Started request table. These records are not represented by the PHP source files and must be protected by database backups.
+
+### Filesystem-managed
+
+The uploads directory contains media and Elementor/template-kit assets. It is not Git-managed. It must be included in protected site backups and handled separately when restoring or migrating the website.
+
+### Vendor-managed
+
+WordPress core, third-party plugins, and installed themes are excluded from this repository. Their versions are recorded here for operational context, but vendor source should be managed by WordPress/hosting updates rather than copied into the project repository.
+
+## Request flow
+
+1. DNS for the apex and `www` hostnames is proxied through Cloudflare.
+2. Cloudflare IP Geolocation is enabled and supplies the `CF-IPCountry` request header to the origin.
+3. The `raan-cloudflare-market-routing.php` MU-plugin runs on WordPress `template_redirect`.
+4. It only handles public `GET` and `HEAD` requests to the root path (`/`).
+5. A valid `raan_market` cookie wins over the country header.
+6. If no valid saved market exists, the country is mapped to a market and the visitor is redirected using HTTP 302.
+7. The redirect is marked non-cacheable and varies by `Cookie` and `CF-IPCountry`.
+
+The router deliberately does not re-route requests already on a market path. Admin, AJAX, cron, REST, preview, WP-CLI and non-GET/HEAD requests are excluded.
+
+## Infrastructure facts
+
+At audit time, the Cloudflare zone `raanbusiness.com` was active, IP Geolocation and Always Use HTTPS were enabled, and the apex plus `www` records were proxied. No custom Worker scripts, Worker routes or Page Rules were present. This design therefore uses Cloudflare's existing geolocation header rather than introducing a Worker.
+
+The WordPress `home` and `siteurl` options were observed as `http://raanbusiness.com`, despite HTTPS being enforced at Cloudflare. The market router explicitly emits HTTPS destinations. This configuration discrepancy should be reviewed separately; do not change canonical URL settings without a planned migration and full verification.
+
+## Operational risks to keep visible
+
+- Geo-routing relies on the request reaching the origin through Cloudflare. Direct-origin requests must not be treated as trusted Cloudflare traffic; origin access should be restricted to Cloudflare IP ranges or otherwise verified.
+- The WordPress database and uploads are essential to reconstructing the complete site, although they are intentionally not stored in this public source repository.
+- Third-party plugin and theme versions can change independently of this repository. Record and validate them during upgrades.
