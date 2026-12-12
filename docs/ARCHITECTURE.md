@@ -97,3 +97,6 @@ The `#ri-services` section in `raan-international-market.php` displays the six a
 ## International homepage market pathways
 
 The `#ri-markets` section in `raan-international-market.php` renders visual cards for Europe, Africa and Southeast Asia. Regional photography reuses local files under `wp-content/uploads/2026/12/raan-regional-slides/`. Europe and Southeast Asia link to the existing International Get Started intake with a preselected `region`; Africa links to `/africa/`. The additional “other market” callout routes to the same intake with `region=Other`. The cards describe service pathways, not a representation of offices, licensed entities or confirmed partner coverage.
+
+
+The International `#ri-markets` section uses a scoped full-viewport breakout from the WordPress constrained content column. Its inner `.ri-wrap` remains bounded and responsive. Desktop uses three columns, tablet two columns with a full-width final card, and mobile one column. The CSS accounts for the existing root-level `0.85` zoom only within this section; it does not change global zoom or shared page styles.
