@@ -80,3 +80,7 @@ This gate applies to every website change, across all markets. Do not report an 
 - Re-capture after corrections and repeat the checks. When shared code or styles change, run a visual regression check on the other market headers/routes.
 - HTTP status, source, DOM and syntax checks are supplementary and cannot replace visual inspection. If browser access is unavailable, explicitly mark visual QA as blocked/outstanding and do not claim full verification.
 
+
+## International photographic hero
+
+The International homepage hero is rendered by `raan-international-market.php` and uses four existing media-library photographs in an International-only CSS slideshow. The slideshow uses a dark navy contrast overlay and does not reuse the Africa homepage's slideshow assets or page content. It is disabled in favour of a static first frame when `prefers-reduced-motion: reduce` is active. Keep these image URLs and styling scoped to the International route; do not move the slideshow into a shared global header or Africa template.
