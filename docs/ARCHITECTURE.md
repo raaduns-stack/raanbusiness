@@ -67,3 +67,16 @@ The WordPress `home` and `siteurl` options were observed as `http://raanbusiness
 - Geo-routing relies on the request reaching the origin through Cloudflare. Direct-origin requests must not be treated as trusted Cloudflare traffic; origin access should be restricted to Cloudflare IP ranges or otherwise verified.
 - The WordPress database and uploads are essential to reconstructing the complete site, although they are intentionally not stored in this public source repository.
 - Third-party plugin and theme versions can change independently of this repository. Record and validate them during upgrades.
+
+## Mandatory browser QA and release gate
+
+This gate applies to every website change, across all markets. Do not report an update as complete or verified until the affected live page has been opened in a browser and visually inspected after the change.
+
+- Capture and inspect desktop rendering at a representative viewport of at least 1365 × 768.
+- Capture and inspect mobile rendering at 390 × 844; add a narrower phone width when responsive risk warrants it.
+- Inspect the header, logo, navigation, market selector, CTA placement, footer, images, typography, spacing, stacking and fixed/floating controls.
+- Check horizontal overflow, clipped content and overlapping elements.
+- Exercise affected interactions, including menu open/close, market selection, CTA destinations and form validation. Never submit a real enquiry without explicit authorisation.
+- Re-capture after corrections and repeat the checks. When shared code or styles change, run a visual regression check on the other market headers/routes.
+- HTTP status, source, DOM and syntax checks are supplementary and cannot replace visual inspection. If browser access is unavailable, explicitly mark visual QA as blocked/outstanding and do not claim full verification.
+
