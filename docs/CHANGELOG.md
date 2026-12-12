@@ -67,3 +67,12 @@
 - Set responsive desktop, tablet and mobile card layouts with balanced gutters.
 - Kept the viewport breakout scoped to the International section; no global zoom or shared market CSS changes.
 - Browser-tested eight viewport widths from 320px through 1728px; verified no horizontal overflow, JavaScript errors or failed requests.
+
+
+## 2026-12-12 — International hands-on expansion approach
+
+- Replaced the plain four-step row with a full-width editorial section and world-map visual.
+- Added image-led Validate, Localise, Establish and Scale cards using existing local media assets.
+- Added a navy differentiator banner covering senior expertise, execution-focused support and flexible engagement, with the approved Big Four-overhead positioning.
+- Connected all stage CTAs to the existing International Get Started form.
+- Browser-tested seven viewport widths, image loading, CTAs, overflow and JavaScript/network errors; Africa regression-tested desktop and mobile.
