@@ -133,6 +133,8 @@ function raan_gs_submit() {
     $wpdb->update($table,array('email_status'=>$admin_sent?'sent':'failed'),array('reference'=>$ref),array('%s'),array('%s'));
     $return_path = wp_parse_url($source, PHP_URL_PATH);
     $return_url = home_url('/africa/get-started/');
+    if (is_string($return_path) && 0 === strpos($return_path, '/international')) $return_url = home_url('/international/get-started/');
+    elseif (is_string($return_path) && 0 === strpos($return_path, '/us')) $return_url = home_url('/us/get-started/');
     wp_safe_redirect(add_query_arg('request', rawurlencode($ref), $return_url)); exit;
 }
 add_action('admin_post_nopriv_raan_gs_submit','raan_gs_submit'); add_action('admin_post_raan_gs_submit','raan_gs_submit');
@@ -141,5 +143,5 @@ add_action('admin_menu',function(){add_management_page('Get Started Requests','G
 function raan_gs_admin_page(){if(!current_user_can('manage_options'))return;global $wpdb;$table=raan_gs_table();$rows=$wpdb->get_results("SELECT reference,full_name,email,phone,region,jurisdiction,service,created_at,email_status FROM {$table} ORDER BY id DESC LIMIT 200");echo '<div class="wrap"><h1>Get Started Requests</h1><p>Latest 200 client submissions.</p><table class="widefat striped"><thead><tr><th>Reference</th><th>Submitted</th><th>Name</th><th>Email</th><th>Phone</th><th>Region</th><th>Jurisdiction</th><th>Service</th><th>Admin email</th></tr></thead><tbody>';foreach($rows as $r){echo '<tr>';foreach(array('reference','created_at','full_name','email','phone','region','jurisdiction','service','email_status') as $k)echo '<td>'.esc_html($r->$k).'</td>';echo '</tr>';}if(!$rows)echo '<tr><td colspan="9">No requests received yet.</td></tr>';echo '</tbody></table></div>';}
 
 add_action('wp_footer', function(){ if (is_admin()) return; ?>
-<script id="raan-get-started-cta-target">document.addEventListener('DOMContentLoaded',function(){var path=window.location.pathname;var target='https://raanbusiness.com/africa/get-started/';document.querySelectorAll('.elementor-element-5764720 a.elementor-button').forEach(function(a){a.href=target;});});</script>
+<script id="raan-get-started-cta-target">document.addEventListener('DOMContentLoaded',function(){var path=window.location.pathname;var target=path.indexOf('/international')===0?'https://raanbusiness.com/international/get-started/':(path.indexOf('/us')===0?'https://raanbusiness.com/us/get-started/':'https://raanbusiness.com/africa/get-started/');document.querySelectorAll('.elementor-element-5764720 a.elementor-button').forEach(function(a){a.href=target;});});</script>
 <?php }, 99);

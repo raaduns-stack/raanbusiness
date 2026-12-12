@@ -26,7 +26,7 @@ The PHP CLI version is not proof of the PHP version serving web requests. Verify
 
 ### Git-managed
 
-The project-owned runtime source is implemented as WordPress must-use plugins under `wp-content/mu-plugins/`, with the Nigeria article template under `wp-content/mu-plugins/templates/`.
+The project-owned runtime source is implemented as WordPress must-use plugins under `wp-content/mu-plugins/`, with the Africa article template under `wp-content/mu-plugins/templates/`. The International market experience is implemented by `raan-international-market.php`, with its own homepage shortcode, header-template selection, market navigation and footer presentation.
 
 Only files named `raan-*.php` and the explicitly allow-listed article template are tracked. The third-party BulletProof Security MU utility (`bps-mu-tools.php`) is not project source and remains outside this repository.
 
@@ -54,7 +54,7 @@ WordPress core, third-party plugins, and installed themes are excluded from this
 
 The Africa market is canonical at /africa/; legacy /nigeria/ paths permanently redirect to the equivalent Africa path.
 
-The router deliberately does not re-route requests already on a market path. Admin, AJAX, cron, REST, preview, WP-CLI and non-GET/HEAD requests are excluded.
+The router deliberately does not re-route requests already on a market path. The International market homepage is published at /international/; its market-specific presentation is handled by raan-international-market.php. Admin, AJAX, cron, REST, preview, WP-CLI and non-GET/HEAD requests are excluded.
 
 ## Infrastructure facts
 
