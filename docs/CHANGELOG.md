@@ -16,3 +16,11 @@
 - Earlier baseline recorded Africa at `/nigeria/`; that URL decision was superseded by the approved `/africa/` migration documented above.
 - Recorded Cloudflare country-header plus WordPress preference-cookie routing.
 - No WordPress core, vendor source, media uploads, database records, credentials or server secrets were added to Git.
+
+## 2026-12-12 — Browser QA gate and International responsive corrections
+
+- Added a mandatory real-browser desktop/mobile visual QA gate to the architecture and International market specifications.
+- Corrected the International header's mobile logo sizing/order and applied the dark/orange brand mark on its light header surface.
+- Extended mobile navigation placement so the market selector and Get Started action are available in the International menu, while preserving Africa behaviour.
+- Re-tested International homepage and Get Started at 1440 × 1000, 390 × 844 and 375 × 812; checked Africa at desktop and mobile sizes. All tested routes returned HTTP 200, with no document-level horizontal overflow or browser JavaScript errors.
+- Verified desktop/mobile menu and market-selector interactions, CTA routing and blank-form validation. No live enquiry was submitted; email delivery remains untested.
