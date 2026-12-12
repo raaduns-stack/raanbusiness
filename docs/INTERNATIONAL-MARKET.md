@@ -103,3 +103,12 @@ Browser QA after the carousel update: Chromium inspected the International homep
 ### Carousel autoplay correction — 12 December 2026
 
 Browser reproduction confirmed the original timer advanced after 8.5 seconds, but the hover/focus pause and reduced-motion opt-out could leave the carousel static for visitors. Updated the default interval to 6.5 seconds, removed implicit hover/focus pauses, retained background-tab pause, and added an explicit accessible pause/resume control. Automatic rotation now runs with reduced-motion preference enabled; the pause control remains available to visitors. Browser-tested desktop and mobile with reduced-motion emulation: automatic advance occurred, pause held the current slide, and resume restarted rotation.
+
+
+## International homepage services section — 12 December 2026
+
+The section immediately below the hero carousel presents the six approved service pillars in a three-column desktop card grid, collapsing to two columns at tablet widths and one column on phones. Its centered heading is “From market opportunity to market presence.” with concise supporting copy. Cards use navy typography, gold left accents, warm icon panels, custom inline SVG icons and short descriptions: Market Intelligence; Market Entry Strategy; Strategic Partnerships; Business Establishment; Regulatory Coordination; Growth & Expansion. Card links route to the existing hands-on approach or compliance section; no unapproved service-detail pages are implied.
+
+A navy differentiator band follows the cards, with a curved gold top accent and four messages: Practical & Hands-on; Local Relationships; Multi-Jurisdictional; Cost-Effective. The latter is positioned as a flexible alternative to large consulting engagements, consistent with the approved market positioning. The four-stage customer journey remains in its existing later section and is not replaced by the differentiator band.
+
+Browser QA after implementation: live International homepage inspected in Chromium at 1440 × 1000, 390 × 844 and 375 × 844. Verified six cards and six SVG icons, three-column desktop and single-column mobile layouts, all four differentiators, responsive section boundaries, no horizontal overflow, HTTP 200 and no browser JavaScript errors or failed page responses. Regulatory Coordination card link was exercised and reached the compliance section. No enquiry was submitted.
