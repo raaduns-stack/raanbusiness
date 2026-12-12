@@ -93,7 +93,7 @@ add_action( 'wp_body_open', function () {
         buttonWidget=document.querySelector('.ekit-template-content-header .elementor-element-5764720.elementor-widget-button');
         topbar=document.querySelector('.ekit-template-content-header .elementor-element-4a20b8a9');
         mobileNav=document.querySelector('.ekit-template-content-header .elementor-element-a65d3a0 nav.elementor-nav-menu--dropdown');
-        if(!buttonWidget||!topbar||!topbar.parentNode||!menu||(isNigeria&&!mobileNav))return false;
+        if(!buttonWidget||!topbar||!topbar.parentNode||!menu)return false;
         buttonParent=buttonWidget.parentNode;buttonNext=buttonWidget.nextSibling;
         desktopParent=buttonWidget.parentNode;
         if(!dropdownRow){
@@ -102,7 +102,7 @@ add_action( 'wp_body_open', function () {
           dropdownRow.setAttribute('aria-label','Market selection');
           topbar.parentNode.insertBefore(dropdownRow,topbar.nextSibling);
         }
-        if(isNigeria&&mobileNav){
+        if(mobileNav){
           actions=document.createElement('div');
           actions.className='raan-mobile-header-actions';
           actions.setAttribute('aria-label','Market and account actions');
@@ -113,7 +113,7 @@ add_action( 'wp_body_open', function () {
       }
       function placeForViewport(){
         if(!buttonWidget||!dropdownRow)return;
-        if(isNigeria&&mobile.matches&&actions){
+        if(mobile.matches&&actions){
           actions.appendChild(root);
           root.appendChild(menu);
           actions.appendChild(buttonWidget);
