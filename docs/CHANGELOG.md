@@ -34,3 +34,11 @@
 - Added regional preselection to the existing Get Started form and expanded its accepted service-region values without a database migration.
 - Corrected International URL helper path handling so hero links resolve to the intended page.
 - Browser-tested desktop and two mobile widths, all slide controls and destinations, regional form preselection, and mobile navigation. No enquiry submitted.
+
+
+## 2026-12-12 — Carousel autoplay correction
+
+- Reduced slide interval to 6.5 seconds.
+- Added explicit pause/resume control and retained background-tab pause.
+- Removed hover/focus and reduced-motion conditions that could make the carousel appear stuck in manual-only mode.
+- Verified automatic advance on desktop and mobile with reduced-motion emulation; verified pause and resume behaviour on desktop.
