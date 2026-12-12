@@ -134,3 +134,16 @@ Browser QA after implementation: Chromium inspected `/international/` at 1440 ×
 The `#ri-markets` section now breaks out of the constrained WordPress content column and spans the full visible viewport width. Its inner card container scales to the available screen width while retaining balanced side gutters and a maximum reading width on large displays. Desktop retains three equal cards; tablet uses two columns with the third card spanning the row; mobile stacks all three cards in one column with consistent side spacing. The section-specific viewport breakout compensates for the existing root-level 0.85 zoom without changing global page scaling or shared market layouts.
 
 Browser QA: Chromium checked 1728, 1440, 1024, 900, 768, 390, 375 and 320 CSS viewport widths. Confirmed the section spans the viewport edge-to-edge, cards remain inside the viewport, expected 3/2/1-column layouts, no horizontal overflow, HTTP 200, no failed requests and no browser JavaScript errors. Mobile cards remain inset by 17px for comfortable reading.
+
+
+## International homepage hands-on expansion approach — 12 December 2026
+
+The section after Market Pathways (`#ri-process`) is a full-width editorial layout titled “We work alongside your team, not just around it.” It explains the delivery model rather than repeating the regional cards. The left column presents a dotted world-map illustration, the practical/local/results-focused positioning, supporting copy and three proof points: strategy and execution end to end; local insight and on-the-ground support; flexible, cost-effective engagement.
+
+The right side contains four image-led process cards: 01 Validate (assess opportunity, demand and commercial viability); 02 Localise (adapt the business approach to the jurisdiction and market realities); 03 Establish (coordinate local relationships, partnerships and market presence); 04 Scale (support commercial growth and expansion into further markets). Each card uses a local media-library photograph, a custom inline SVG symbol and a link to the existing International Get Started form. No new service-detail routes are introduced.
+
+A navy differentiator banner closes the section with “Big Four-level ambition without the Big Four overhead,” supported by Senior expertise and proven methods; Practical support focused on execution; and Flexible engagement with cost-conscious delivery. This communicates an alternative engagement model, not a claim of equivalence to a Big Four firm's size, resources or credentials.
+
+Responsive layout: full-viewport section; desktop two-by-two image-led cards beside the explanatory column; tablet moves the explanatory column above the two-column card grid; mobile stacks the explanatory content, four cards and differentiator banner. At narrow phone widths the differentiator banner uses a single-column list.
+
+Browser QA: live International homepage opened and visually inspected in Chromium at 1440, 900, 768, 600, 390, 375 and 320 CSS viewport widths. Verified all four local images loaded, responsive card and banner layouts, all four CTA links open the existing Get Started page, HTTP 200, no horizontal overflow, no failed responses and no browser JavaScript errors. Africa regression tested at 1440 and 390 widths. No enquiry submitted.
