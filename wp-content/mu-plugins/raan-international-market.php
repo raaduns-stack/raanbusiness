@@ -47,16 +47,30 @@ add_action('wp_head', function() {
     #raan-international .ri-wrap{width:min(1180px,calc(100% - 48px));margin:auto}
     #raan-international h1,#raan-international h2,#raan-international h3{color:var(--navy);letter-spacing:-.035em}
     #raan-international .ri-kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:#b97514}
-    #raan-international .ri-hero{padding:88px 0;background:linear-gradient(120deg,#f5f8fb,#fff 58%,#eef3f8)}
-    #raan-international .ri-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
-    #raan-international h1{font-size:clamp(42px,5.2vw,68px);line-height:1.04;font-weight:780;margin:20px 0}
-    #raan-international h1 em{font-style:normal;color:#c9821c}
-    #raan-international .ri-lead{font-size:17px;line-height:1.8;color:#56677d;max-width:680px}
+    #raan-international .ri-hero{position:relative;left:50%;width:117.647vw;max-width:117.647vw;margin-left:-58.8235vw;isolation:isolate;display:flex;align-items:center;min-height:630px;padding:86px 0;background:#102b4c;overflow:hidden}
+    #raan-international .ri-hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:url("https://raanbusiness.com/wp-content/uploads/2026/09/diverse-business-shoot.jpg");background-size:cover;background-position:center 42%;}
+    #raan-international .ri-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,29,53,.94) 0%,rgba(8,29,53,.78) 43%,rgba(8,29,53,.34) 100%),linear-gradient(0deg,rgba(8,29,53,.2),transparent 45%)}
+    #raan-international .ri-hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.72fr);gap:55px;align-items:center}
+    #raan-international .ri-hero .ri-kicker{color:#f4b34c}
+    #raan-international .ri-hero h1{font-size:clamp(42px,5.2vw,68px);line-height:1.04;font-weight:780;margin:20px 0;color:#fff;max-width:760px}
+    #raan-international .ri-hero h1 em{font-style:normal;color:#f0a126}
+    #raan-international .ri-lead{font-size:17px;line-height:1.8;color:#e0e8f0;max-width:680px}
     #raan-international .ri-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-    #raan-international .ri-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:999px;font-size:14px;font-weight:750}
-    #raan-international .ri-primary{background:var(--gold);color:#fff;box-shadow:0 9px 22px #e99a2238}
-    #raan-international .ri-secondary{background:#fff;color:var(--navy);border:1px solid #dce4ec}
-    #raan-international .ri-visual{min-height:420px;position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(circle at 50% 45%,#396d91,transparent 48%),linear-gradient(145deg,#0c2543,#16466b);box-shadow:0 25px 60px #102b4c30}
+    #raan-international .ri-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:9px;font-size:14px;font-weight:750}
+    #raan-international .ri-primary{background:var(--gold);color:#102b4c;box-shadow:0 9px 22px #0003}
+    #raan-international .ri-secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(8px)}
+    #raan-international .ri-visual{min-height:270px;position:relative;overflow:hidden;border-radius:16px;background:rgba(16,43,76,.88);border:1px solid rgba(255,255,255,.22);border-left:4px solid var(--gold);box-shadow:0 25px 60px #0004;padding:30px;color:#fff;backdrop-filter:blur(10px)}
+    #raan-international .ri-visual h2{font-size:24px;line-height:1.2;color:#fff;margin:0 0 20px}
+    #raan-international .ri-visual-list{display:grid;gap:15px}
+    #raan-international .ri-visual-list span{display:flex;gap:12px;align-items:center;color:#e6edf4;font-size:14px;line-height:1.45}
+    #raan-international .ri-visual-list b{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#e99a22;color:#102b4c;font-size:13px}
+    #raan-international .ri-slides{position:absolute;inset:0;z-index:-2;pointer-events:none}
+    #raan-international .ri-slide{position:absolute;inset:0;background-size:cover;background-position:center 42%;opacity:0;animation:ri-international-slideshow 24s infinite}
+    #raan-international .ri-slide:nth-child(1){background-image:url("https://raanbusiness.com/wp-content/uploads/2026/09/diverse-business-shoot.jpg");animation-delay:0s}
+    #raan-international .ri-slide:nth-child(2){background-image:url("https://raanbusiness.com/wp-content/uploads/2026/09/business-team-using-laptop-at-meeting.jpg");animation-delay:6s}
+    #raan-international .ri-slide:nth-child(3){background-image:url("https://raanbusiness.com/wp-content/uploads/2026/09/it-consultant-at-business-meeting.jpg");animation-delay:12s}
+    #raan-international .ri-slide:nth-child(4){background-image:url("https://raanbusiness.com/wp-content/uploads/2026/09/business-meeting.jpg");animation-delay:18s}
+    @keyframes ri-international-slideshow{0%,21%{opacity:1}25%,96%{opacity:0}100%{opacity:1}}
     #raan-international .ri-orbit{position:absolute;width:300px;height:300px;left:50%;top:47%;transform:translate(-50%,-50%);border:1px solid #ffffff50;border-radius:50%;box-shadow:0 0 0 38px #ffffff09,0 0 0 82px #ffffff07}
     #raan-international .ri-globe{position:absolute;width:190px;height:190px;left:50%;top:47%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 25%,#9bbdd4,#477a9e 40%,#123452 100%);box-shadow:inset -20px -15px 35px #0004}
     #raan-international .ri-globe:before{content:"";position:absolute;inset:10px 45px;border:1px solid #ffffff55;border-radius:50%}
@@ -102,51 +116,173 @@ add_action('wp_head', function() {
     #raan-international .ri-cta h2{font-size:clamp(28px,3vw,39px);margin:12px 0}
     #raan-international .ri-cta p{font-size:14px;line-height:1.7;color:#68788b;max-width:620px}
     @media(max-width:900px){#raan-international .ri-hero-grid{grid-template-columns:1fr;gap:34px}#raan-international .ri-grid{grid-template-columns:repeat(2,1fr)}#raan-international .ri-compliance-grid{grid-template-columns:1fr;gap:25px}}
+    @media(max-width:767px){#raan-international .ri-hero{left:50%;width:100vw;max-width:100vw;margin-left:-50vw}}
+    @media(prefers-reduced-motion:reduce){#raan-international .ri-slide{animation:none!important;opacity:0!important}#raan-international .ri-slide:first-child{opacity:1!important}}
     @media(max-width:600px){#raan-international .ri-wrap{width:calc(100% - 34px)}#raan-international .ri-hero{padding:55px 0}#raan-international h1{font-size:41px}#raan-international .ri-lead{font-size:15px}#raan-international .ri-visual{min-height:320px}#raan-international .ri-orbit{width:235px;height:235px}#raan-international .ri-globe{width:150px;height:150px}#raan-international .ri-node{font-size:9px;padding:8px 10px}#raan-international .ri-n1{left:4%}#raan-international .ri-n2{right:4%}#raan-international .ri-n3{left:4%}#raan-international .ri-n4{right:4%}#raan-international .ri-section{padding:60px 0}#raan-international .ri-grid,#raan-international .ri-paths,#raan-international .ri-steps,#raan-international .ri-checks{grid-template-columns:1fr}#raan-international .ri-cta-box{align-items:flex-start;flex-direction:column;padding:25px}#raan-international .ri-btn{width:100%}}
     </style>
     <?php
 }, 120);
 
-// Keep the independent International header usable at phone widths.
+// International uses the established Africa header contract, with its own menu and market actions.
 add_action('wp_head', function() {
     if (!raan_intl_is_route()) return;
     ?>
-    <style id="raan-international-header-responsive">
-    body.raan-international-market .elementor-1856 .elementor-element-7115715 a { background:url('https://raanbusiness.com/wp-content/uploads/2026/09/2-1.png') left center/contain no-repeat!important; }
-    body.raan-international-market .elementor-1856 .elementor-element-7115715 img { opacity:0!important; }
-    @media (max-width: 767px) {
-      body.raan-international-market .elementor-1856 .elementor-element-c076a11 > .elementor-container {
-        display:flex!important; flex-wrap:nowrap!important; align-items:center!important;
-        width:100%!important; max-width:100%!important; padding:0 16px!important;
+    <style id="raan-international-shared-header">
+      /* Match the Africa market's navy utility strip and navigation. */
+      .ekit-template-content-header,
+      .ekit-template-content-header .elementor-1856 {
+        box-sizing:border-box;
+        width:100%;
+        max-width:100%;
       }
-      body.raan-international-market .elementor-1856 .elementor-element-c076a11 > .elementor-container > .elementor-element-8a49921 {
-        display:block!important; width:100%!important; max-width:100%!important; flex:0 0 100%!important; padding:0!important;
+      .ekit-template-content-header .elementor-1856 .elementor-element-4a20b8a9 {
+        box-sizing:border-box;
+        min-height:70px;
+        margin:0!important;
+        padding-top:8px!important;
+        padding-bottom:8px!important;
+        background:#102b4c!important;
+        border-bottom:1px solid rgba(255,255,255,.14);
       }
-      body.raan-international-market .elementor-1856 .elementor-element-5733b9e > .elementor-container {
-        display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
-        align-items:center!important; justify-content:space-between!important; gap:12px!important; width:100%!important;
+      .ekit-template-content-header .elementor-1856 .elementor-element-4a20b8a9 > .elementor-container {
+        box-sizing:border-box;
+        display:flex;
+        align-items:center;
+        min-height:70px;
       }
-      body.raan-international-market .elementor-1856 .elementor-element-b525ae2 {
-        width:auto!important; max-width:calc(100% - 54px)!important; flex:1 1 auto!important; padding:0!important;
+      .ekit-template-content-header .elementor-1856 .elementor-element-4a20b8a9 .elementor-icon-box-title,
+      .ekit-template-content-header .elementor-1856 .elementor-element-4a20b8a9 .elementor-icon-box-title a,
+      .ekit-template-content-header .elementor-1856 .elementor-element-4a20b8a9 .elementor-icon-box-description,
+      .ekit-template-content-header .elementor-1856 .elementor-element-4a20b8a9 .elementor-icon-box-description a {
+        color:#fff!important;
       }
-      body.raan-international-market .elementor-1856 .elementor-element-7115715 { width:100%!important; max-width:155px!important; margin:0!important; }
-      body.raan-international-market .elementor-1856 .elementor-element-7115715 img { display:block!important; width:100%!important; max-width:155px!important; height:auto!important; opacity:0!important; }
-      body.raan-international-market .elementor-1856 .elementor-element-7115715 a { display:block!important; width:100%!important; height:100%!important; background:url('https://raanbusiness.com/wp-content/uploads/2026/09/2-1.png') left center/contain no-repeat!important; }
-      body.raan-international-market .elementor-1856 .elementor-element-c7026c3 { width:42px!important; max-width:42px!important; flex:0 0 42px!important; padding:0!important; }
-      body.raan-international-market .elementor-1856 .elementor-element-a65d3a0 { width:42px!important; max-width:42px!important; margin:0 0 0 auto!important; }
-      body.raan-international-market .elementor-1856 .elementor-menu-toggle { margin-left:auto!important; }
-      body.raan-international-market .elementor-1856 nav.elementor-nav-menu--dropdown { max-width:100vw!important; }
-      body.raan-international-market .elementor-1856 .elementor-element-c076a11 { margin-bottom:0!important; }
-      body.raan-international-market .elementor-1856 .elementor-element-c076a11,
-      body.raan-international-market .elementor-1856 .elementor-element-c076a11 > .elementor-container,
-      body.raan-international-market .elementor-1856 .elementor-element-5733b9e,
-      body.raan-international-market .elementor-1856 .elementor-element-5733b9e > .elementor-container,
-      body.raan-international-market .elementor-1856 .elementor-element-b525ae2,
-      body.raan-international-market .elementor-1856 .elementor-element-c7026c3 { box-sizing:border-box!important; }
-      body.raan-international-market .elementor-1856 .elementor-element-5733b9e > .elementor-container { width:100%!important; max-width:100%!important; }
-      body.raan-international-market .elementor-1856 .elementor-element-b525ae2 { order:0!important; }
-      body.raan-international-market .elementor-1856 .elementor-element-c7026c3 { order:1!important; }
-    }
+      .ekit-template-content-header .elementor-1856 .elementor-element-4a20b8a9 .elementor-icon-box-icon .elementor-icon {
+        color:#e99a22!important;
+      }
+      .ekit-template-content-header .elementor-1856 .elementor-element-4a20b8a9 .elementor-icon-box-title {font-weight:600;}
+      .ekit-template-content-header .elementor-1856 .elementor-element-4a20b8a9 .elementor-icon-box-description {font-size:13px;line-height:1.45;}
+
+      .ekit-template-content-header .elementor-1856 #raan-market-switcher .raan-market-toggle {
+        min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid #e99a22;
+        background:#e99a22;box-shadow:0 3px 10px rgba(0,0,0,.12);font-size:14px;font-weight:600;
+        transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
+      }
+      .ekit-template-content-header .elementor-1856 #raan-market-switcher .raan-market-toggle:hover,
+      .ekit-template-content-header .elementor-1856 #raan-market-switcher .raan-market-toggle:focus {
+        background:#fff;border-color:#fff;color:#102b4c;box-shadow:0 4px 12px rgba(0,0,0,.14);
+      }
+      .ekit-template-content-header .elementor-1856 #raan-market-switcher .raan-market-chevron {color:inherit;}
+
+      .ekit-template-content-header .elementor-1856 .elementor-element-c076a11 {
+        box-sizing:border-box;min-height:92px;margin:0!important;padding:0!important;
+        background:#102b4c!important;background-image:none!important;position:relative!important;z-index:99990!important;
+      }
+      .ekit-template-content-header .elementor-1856 .elementor-element-c076a11 > .elementor-container {
+        box-sizing:border-box;display:flex;align-items:center;min-height:92px;
+      }
+      .ekit-template-content-header .elementor-1856 .elementor-element-7115715 img {
+        display:block;max-height:54px;width:auto;object-fit:contain;opacity:1!important;
+      }
+      .ekit-template-content-header .elementor-1856 .elementor-element-7115715 a {
+        display:inline-block;background:none!important;
+      }
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 .elementor-nav-menu--main .elementor-item {
+        color:#fff!important;font-weight:600;transition:color .2s ease,background-color .2s ease;
+      }
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 .elementor-nav-menu--main .elementor-item:hover,
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 .elementor-nav-menu--main .elementor-item:focus,
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 .elementor-nav-menu--main .elementor-item.elementor-item-active {
+        color:#e99a22!important;
+      }
+      .ekit-template-content-header .elementor-1856 .elementor-element-5764720 .elementor-button {
+        min-height:44px;padding:11px 22px!important;border-radius:8px!important;font-size:15px;line-height:1.2;
+        background:#e99a22;color:#102b4c!important;border:1px solid #e99a22;font-weight:700;
+        box-shadow:0 4px 12px rgba(16,43,76,.16);
+        transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+      }
+      .ekit-template-content-header .elementor-1856 .elementor-element-5764720 .elementor-button:hover,
+      .ekit-template-content-header .elementor-1856 .elementor-element-5764720 .elementor-button:focus {
+        background:#fff;border-color:#fff;color:#102b4c!important;box-shadow:0 6px 16px rgba(16,43,76,.2);transform:translateY(-1px);
+      }
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 .elementor-nav-menu--main .sub-menu {
+        min-width:300px;padding:8px;background:#fff;border:1px solid rgba(16,43,76,.08);border-radius:12px;
+        box-shadow:0 16px 36px rgba(16,43,76,.18);
+      }
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 .elementor-nav-menu--main .sub-menu a {
+        display:flex;align-items:center;min-height:42px;padding:10px 14px;border-radius:7px;color:#26384d!important;
+        font-size:15px;font-weight:500;line-height:1.4;transition:color .18s ease,background-color .18s ease;
+      }
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 .elementor-nav-menu--main .sub-menu a:hover,
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 .elementor-nav-menu--main .sub-menu a:focus,
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 .elementor-nav-menu--main .sub-menu a.highlighted {color:#102b4c!important;background:#fff4e3;}
+
+      .ekit-template-content-header,
+      .ekit-template-content-header .elementor-1856,
+      .ekit-template-content-header .elementor-1856 .elementor-element-c076a11,
+      .ekit-template-content-header .elementor-1856 .elementor-element-c076a11 > .elementor-container,
+      .ekit-template-content-header .elementor-1856 .elementor-element-c076a11 .elementor-column,
+      .ekit-template-content-header .elementor-1856 .elementor-element-c076a11 .elementor-widget-wrap,
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0,
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 .elementor-widget-container,
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 .elementor-nav-menu--main {overflow:visible!important;}
+      .ekit-template-content-header {position:relative!important;z-index:99990!important;}
+      .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 {position:relative!important;z-index:99999!important;}
+
+      @media(max-width:767px){
+        html:has(body.raan-international-market){zoom:1!important;}
+        .ekit-template-content-header .elementor-1856 .elementor-element-4a20b8a9 {display:none!important;}
+        .ekit-template-content-header .elementor-1856 .elementor-element-c076a11 {height:108px!important;min-height:108px!important;margin:0!important;padding:0!important;}
+        .ekit-template-content-header .elementor-1856 .elementor-element-c076a11 > .elementor-container {
+          display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:8px!important;
+          width:100vw!important;max-width:100vw!important;height:108px!important;min-height:108px!important;padding:0 14px!important;
+        }
+        .ekit-template-content-header .elementor-1856 .elementor-element-8a49921 {
+          display:block!important;order:0!important;flex:0 0 69%!important;width:69%!important;max-width:69%!important;padding:0!important;
+        }
+        .ekit-template-content-header .elementor-1856 .elementor-element-5733b9e > .elementor-container {
+          display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+          flex-wrap:nowrap!important;gap:8px!important;width:100%!important;max-width:100%!important;
+        }
+        .ekit-template-content-header .elementor-1856 .elementor-element-c7026c3 {
+          order:0!important;display:flex!important;flex:0 0 44px!important;width:44px!important;max-width:44px!important;padding:0!important;
+        }
+        .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 {width:44px!important;max-width:44px!important;margin:0!important;}
+        .ekit-template-content-header .elementor-1856 .elementor-menu-toggle {
+          display:flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;
+          padding:0!important;border-radius:12px!important;background:#e99a22!important;color:#102b4c!important;
+        }
+        .ekit-template-content-header .elementor-1856 .elementor-element-b525ae2 {
+          order:1!important;display:flex!important;align-items:center!important;flex:1 1 auto!important;width:auto!important;max-width:none!important;padding:0!important;
+        }
+        .ekit-template-content-header .elementor-1856 .elementor-element-7115715 {width:100%!important;width:178px!important;max-width:178px!important;margin:0!important;}
+        .ekit-template-content-header .elementor-1856 .elementor-element-7115715 img {
+          display:block!important;width:178px!important;max-width:100%!important;height:auto!important;max-height:54px!important;opacity:1!important;
+        }
+        .ekit-template-content-header .elementor-1856 .elementor-element-01cd4c4 {
+          display:block!important;order:1!important;flex:0 0 29%!important;width:29%!important;max-width:29%!important;padding:0!important;
+        }
+        .ekit-template-content-header .elementor-1856 .elementor-element-55b685a {display:block!important;width:100%!important;}
+        .ekit-template-content-header .elementor-1856 .elementor-element-55b685a .elementor-social-icons-wrapper {
+          display:flex!important;justify-content:flex-end!important;gap:12px!important;flex-wrap:nowrap!important;
+        }
+        .ekit-template-content-header .elementor-1856 .elementor-element-55b685a .elementor-icon {
+          display:flex!important;align-items:center!important;justify-content:center!important;
+          width:30px!important;height:30px!important;line-height:30px!important;background:#fff!important;color:#17395f!important;fill:#17395f!important;border-radius:50%!important;
+        }
+        .ekit-template-content-header .elementor-1856 .elementor-element-55b685a .elementor-icon svg {
+          display:block!important;width:15px!important;height:15px!important;max-width:15px!important;max-height:15px!important;overflow:visible!important;
+        }
+        .ekit-template-content-header .elementor-1856 .elementor-element-55b685a .elementor-icon svg path,
+        .ekit-template-content-header .elementor-1856 .elementor-element-55b685a .elementor-icon i {color:#17395f!important;fill:#17395f!important;}
+        .ekit-template-content-header .elementor-1856 .elementor-element-5733b9e,
+        .ekit-template-content-header .elementor-1856 .elementor-element-5733b9e > .elementor-container,
+        .ekit-template-content-header .elementor-1856 .elementor-element-8a49921,
+        .ekit-template-content-header .elementor-1856 .elementor-element-01cd4c4 {box-sizing:border-box!important;}
+      }
+      @media(prefers-reduced-motion:reduce){
+        .ekit-template-content-header .elementor-1856 .elementor-element-a65d3a0 .elementor-item,
+        .ekit-template-content-header .elementor-1856 .elementor-element-5764720 .elementor-button {transition:none;}
+      }
     </style>
     <?php
 }, 121);
@@ -162,12 +298,12 @@ add_shortcode('raan_international_home' , function() {
     );
     ob_start(); ?>
     <main id="raan-international">
-      <section class="ri-hero"><div class="ri-wrap ri-hero-grid"><div>
+      <section class="ri-hero"><div class="ri-slides" aria-hidden="true"><span class="ri-slide"></span><span class="ri-slide"></span><span class="ri-slide"></span><span class="ri-slide"></span></div><div class="ri-wrap ri-hero-grid"><div>
         <span class="ri-kicker">Market entry consultancy &amp; growth partner</span>
         <h1>Your next market should be your next <em>growth story.</em></h1>
         <p class="ri-lead">Your product sells well at home, but the next market won't move? Raa Business Solutions works as an integral, hands-on part of your team—validating new markets, shaping localized go-to-market plans, building strategic partnerships and driving scalable revenue growth across new jurisdictions.</p>
         <div class="ri-actions"><a class="ri-btn ri-primary" href="<?php echo esc_url(raan_intl_url('/international/get-started/')); ?>">Plan your market entry →</a><a class="ri-btn ri-secondary" href="#ri-services">Explore our capabilities</a></div>
-      </div><div class="ri-visual" aria-label="International market expansion illustration"><div class="ri-orbit"></div><div class="ri-globe"></div><span class="ri-node ri-n1">Market intelligence</span><span class="ri-node ri-n2">Local partnerships</span><span class="ri-node ri-n3">Go-to-market</span><span class="ri-node ri-n4">Scalable growth</span><div class="ri-visual-caption">Local insight. Connected execution. Sustainable growth.</div></div></div></section>
+      </div><aside class="ri-visual" aria-label="International expansion support"><h2>Make your next market move with confidence.</h2><div class="ri-visual-list"><span><b>01</b> Validate the opportunity before committing.</span><span><b>02</b> Localize your route to market.</span><span><b>03</b> Build the right local partnerships.</span><span><b>04</b> Coordinate requirements and scale.</span></div></aside></div></section>
       <section class="ri-proof"><div class="ri-wrap ri-proof-row"><span><strong>01</strong> Validate opportunities</span><span><strong>02</strong> Localize your strategy</span><span><strong>03</strong> Navigate market requirements</span><span><strong>04</strong> Build for growth</span></div></section>
       <section class="ri-section ri-services" id="ri-services"><div class="ri-wrap"><div class="ri-section-head"><span class="ri-kicker">How we help you expand</span><h2>From market opportunity to on-the-ground execution.</h2><p>Entering a new jurisdiction takes more than a market plan. We bring commercial strategy, local coordination and the practical work of market entry together—so your team can stay focused on building revenue.</p></div><div class="ri-grid">
       <?php foreach($services as $s): ?><article class="ri-card"><span class="ri-icon"><?php echo esc_html($s[0]); ?></span><h3><?php echo esc_html($s[1]); ?></h3><p><?php echo esc_html($s[2]); ?></p></article><?php endforeach; ?>
