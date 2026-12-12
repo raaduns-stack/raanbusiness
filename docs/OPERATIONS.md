@@ -34,6 +34,23 @@ No automated CI/CD deployment pipeline is configured by this baseline.
 
 Use the WordPress site account for deployment file ownership. Do not change FastPanel-managed web-server configuration directly as part of routine site-source changes.
 
+### Git checkout placement
+
+The working tree is the WordPress document root, but the Git metadata is deliberately stored outside the public web root to prevent repository information from being served over HTTP:
+
+- Git directory: `/var/www/raanbusiness_usr55/data/raanbusiness.git`
+- Working tree: `/var/www/raanbusiness_usr55/data/www/raanbusiness.com`
+- Git helper: `/var/www/raanbusiness_usr55/data/raanbusiness-git`
+
+Run Git operations as the site account through the helper, for example:
+
+```sh
+sudo -u raanbusiness_usr55 /var/www/raanbusiness_usr55/data/raanbusiness-git status --short --branch
+sudo -u raanbusiness_usr55 /var/www/raanbusiness_usr55/data/raanbusiness-git log -1 --oneline
+```
+
+Do not create a `.git` directory or pointer file inside the public document root. Verify that `/.git/config`, `/.git/HEAD` and `/.git/index` are not publicly accessible after any repository-layout change.
+
 ## Backups
 
 Protected backups belong outside the public document root, under `/var/backups/raanbusiness/`. A production baseline should contain:
