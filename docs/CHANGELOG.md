@@ -24,3 +24,10 @@
 - Extended mobile navigation placement so the market selector and Get Started action are available in the International menu, while preserving Africa behaviour.
 - Re-tested International homepage and Get Started at 1440 × 1000, 390 × 844 and 375 × 812; checked Africa at desktop and mobile sizes. All tested routes returned HTTP 200, with no document-level horizontal overflow or browser JavaScript errors.
 - Verified desktop/mobile menu and market-selector interactions, CTA routing and blank-form validation. No live enquiry was submitted; email delivery remains untested.
+
+## 2026-12-12 — International photographic hero and header alignment
+
+- Aligned the International header with the Africa navy utility/navigation structure while preserving the International menu, selector and Get Started routing.
+- Rebuilt the International homepage hero as a full-width photographic composition with a dedicated four-image International business slideshow, navy readability overlay and execution-support panel.
+- Added reduced-motion handling for the hero slideshow.
+- Browser-tested International at desktop and two mobile widths; verified slideshow transitions, no overflow, no browser errors, and mobile navigation actions. Rechecked International Get Started and Africa regression routes. No live enquiry submitted.
