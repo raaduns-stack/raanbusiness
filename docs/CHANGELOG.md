@@ -42,3 +42,11 @@
 - Added explicit pause/resume control and retained background-tab pause.
 - Removed hover/focus and reduced-motion conditions that could make the carousel appear stuck in manual-only mode.
 - Verified automatic advance on desktop and mobile with reduced-motion emulation; verified pause and resume behaviour on desktop.
+
+
+## 2026-12-12 — International homepage services section
+
+- Redesigned the six service cards with the approved centered heading, navy/gold styling, custom SVG icons and concise descriptions.
+- Added the curved gold-accent navy differentiator band: Practical & Hands-on, Local Relationships, Multi-Jurisdictional and Cost-Effective.
+- Preserved the separate four-stage customer journey and existing service anchors.
+- Browser-tested desktop (1440px), mobile (390px and 375px), card count, responsive columns, SVG icons, links, overflow and JavaScript/network errors.
