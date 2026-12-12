@@ -107,7 +107,51 @@ add_action('wp_head', function() {
     <?php
 }, 120);
 
-add_shortcode('raan_international_home', function() {
+// Keep the independent International header usable at phone widths.
+add_action('wp_head', function() {
+    if (!raan_intl_is_route()) return;
+    ?>
+    <style id="raan-international-header-responsive">
+    body.raan-international-market .elementor-1856 .elementor-element-7115715 a { background:url('https://raanbusiness.com/wp-content/uploads/2026/09/2-1.png') left center/contain no-repeat!important; }
+    body.raan-international-market .elementor-1856 .elementor-element-7115715 img { opacity:0!important; }
+    @media (max-width: 767px) {
+      body.raan-international-market .elementor-1856 .elementor-element-c076a11 > .elementor-container {
+        display:flex!important; flex-wrap:nowrap!important; align-items:center!important;
+        width:100%!important; max-width:100%!important; padding:0 16px!important;
+      }
+      body.raan-international-market .elementor-1856 .elementor-element-c076a11 > .elementor-container > .elementor-element-8a49921 {
+        display:block!important; width:100%!important; max-width:100%!important; flex:0 0 100%!important; padding:0!important;
+      }
+      body.raan-international-market .elementor-1856 .elementor-element-5733b9e > .elementor-container {
+        display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
+        align-items:center!important; justify-content:space-between!important; gap:12px!important; width:100%!important;
+      }
+      body.raan-international-market .elementor-1856 .elementor-element-b525ae2 {
+        width:auto!important; max-width:calc(100% - 54px)!important; flex:1 1 auto!important; padding:0!important;
+      }
+      body.raan-international-market .elementor-1856 .elementor-element-7115715 { width:100%!important; max-width:155px!important; margin:0!important; }
+      body.raan-international-market .elementor-1856 .elementor-element-7115715 img { display:block!important; width:100%!important; max-width:155px!important; height:auto!important; opacity:0!important; }
+      body.raan-international-market .elementor-1856 .elementor-element-7115715 a { display:block!important; width:100%!important; height:100%!important; background:url('https://raanbusiness.com/wp-content/uploads/2026/09/2-1.png') left center/contain no-repeat!important; }
+      body.raan-international-market .elementor-1856 .elementor-element-c7026c3 { width:42px!important; max-width:42px!important; flex:0 0 42px!important; padding:0!important; }
+      body.raan-international-market .elementor-1856 .elementor-element-a65d3a0 { width:42px!important; max-width:42px!important; margin:0 0 0 auto!important; }
+      body.raan-international-market .elementor-1856 .elementor-menu-toggle { margin-left:auto!important; }
+      body.raan-international-market .elementor-1856 nav.elementor-nav-menu--dropdown { max-width:100vw!important; }
+      body.raan-international-market .elementor-1856 .elementor-element-c076a11 { margin-bottom:0!important; }
+      body.raan-international-market .elementor-1856 .elementor-element-c076a11,
+      body.raan-international-market .elementor-1856 .elementor-element-c076a11 > .elementor-container,
+      body.raan-international-market .elementor-1856 .elementor-element-5733b9e,
+      body.raan-international-market .elementor-1856 .elementor-element-5733b9e > .elementor-container,
+      body.raan-international-market .elementor-1856 .elementor-element-b525ae2,
+      body.raan-international-market .elementor-1856 .elementor-element-c7026c3 { box-sizing:border-box!important; }
+      body.raan-international-market .elementor-1856 .elementor-element-5733b9e > .elementor-container { width:100%!important; max-width:100%!important; }
+      body.raan-international-market .elementor-1856 .elementor-element-b525ae2 { order:0!important; }
+      body.raan-international-market .elementor-1856 .elementor-element-c7026c3 { order:1!important; }
+    }
+    </style>
+    <?php
+}, 121);
+
+add_shortcode('raan_international_home' , function() {
     $services = array(
         array('⌕','Market validation & intelligence','Assess market opportunity, customer demand, competitive context and entry considerations before committing resources.'),
         array('↗','Localized go-to-market strategy','Adapt positioning, route to market, customer approach and launch priorities to each jurisdiction.'),
