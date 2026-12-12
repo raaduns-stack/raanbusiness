@@ -92,3 +92,8 @@ This gate applies to every website change, across all markets. Do not report an 
 ## International homepage services section
 
 The `#ri-services` section in `raan-international-market.php` displays the six approved service pillars with inline SVG icons, responsive three/two/one-column card layout, and anchors to existing approach/compliance content. The following `ri-proof` band communicates the approved differentiators (practical hands-on support, local relationships, multi-jurisdictional support and a flexible alternative to large consulting engagements). Keep styles scoped to `#raan-international`; do not alter Africa/global templates for this section.
+
+
+## International homepage market pathways
+
+The `#ri-markets` section in `raan-international-market.php` renders visual cards for Europe, Africa and Southeast Asia. Regional photography reuses local files under `wp-content/uploads/2026/12/raan-regional-slides/`. Europe and Southeast Asia link to the existing International Get Started intake with a preselected `region`; Africa links to `/africa/`. The additional “other market” callout routes to the same intake with `region=Other`. The cards describe service pathways, not a representation of offices, licensed entities or confirmed partner coverage.
