@@ -50,3 +50,12 @@
 - Added the curved gold-accent navy differentiator band: Practical & Hands-on, Local Relationships, Multi-Jurisdictional and Cost-Effective.
 - Preserved the separate four-stage customer journey and existing service anchors.
 - Browser-tested desktop (1440px), mobile (390px and 375px), card count, responsive columns, SVG icons, links, overflow and JavaScript/network errors.
+
+
+## 2026-12-12 — International market pathways section
+
+- Replaced the two-panel market pathway block with three image-led cards for Europe, Africa and Southeast Asia.
+- Added concise regional copy, service tags, gold regional SVG symbols and navy overlays.
+- Routed Europe and Southeast Asia to preselected Get Started form regions and Africa to `/africa/`.
+- Added a worldwide-other-jurisdictions callout routed to the existing form with `region=Other`.
+- Browser-tested desktop, tablet and two mobile widths, regional images, links, form preselection, overflow and JavaScript/network errors.
