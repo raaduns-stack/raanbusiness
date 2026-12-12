@@ -81,6 +81,9 @@ This gate applies to every website change, across all markets. Do not report an 
 - HTTP status, source, DOM and syntax checks are supplementary and cannot replace visual inspection. If browser access is unavailable, explicitly mark visual QA as blocked/outstanding and do not claim full verification.
 
 
-## International photographic hero
 
-The International homepage hero is rendered by `raan-international-market.php` and uses four existing media-library photographs in an International-only CSS slideshow. The slideshow uses a dark navy contrast overlay and does not reuse the Africa homepage's slideshow assets or page content. It is disabled in favour of a static first frame when `prefers-reduced-motion: reduce` is active. Keep these image URLs and styling scoped to the International route; do not move the slideshow into a shared global header or Africa template.
+## International regional hero carousel
+
+`raan-international-market.php` renders the International hero as four accessible slides: global positioning, Europe, Africa and Southeast Asia. Slide backgrounds use locally stored Unsplash images under `wp-content/uploads/2026/12/raan-regional-slides/`; attribution and source URLs are recorded in `docs/INTERNATIONAL-MARKET.md`. The carousel supports manual controls, timed rotation, hover/focus pause, visibility pause and reduced-motion preference. Keep the carousel and all slide content scoped to the International homepage. Regional primary CTAs pass the selected region to `/international/get-started/?region=...`.
+
+`raan-get-started.php` accepts Europe, Africa, Southeast Asia, United States, International and Other as service-region values. It preselects a valid `region` query parameter in the form and stores the selected value in the existing service-request `region` column; this update does not require a database migration.
