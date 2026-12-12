@@ -112,3 +112,18 @@ The section immediately below the hero carousel presents the six approved servic
 A navy differentiator band follows the cards, with a curved gold top accent and four messages: Practical & Hands-on; Local Relationships; Multi-Jurisdictional; Cost-Effective. The latter is positioned as a flexible alternative to large consulting engagements, consistent with the approved market positioning. The four-stage customer journey remains in its existing later section and is not replaced by the differentiator band.
 
 Browser QA after implementation: live International homepage inspected in Chromium at 1440 × 1000, 390 × 844 and 375 × 844. Verified six cards and six SVG icons, three-column desktop and single-column mobile layouts, all four differentiators, responsive section boundaries, no horizontal overflow, HTTP 200 and no browser JavaScript errors or failed page responses. Regulatory Coordination card link was exercised and reached the compliance section. No enquiry was submitted.
+
+
+## International homepage market pathways section — 12 December 2026
+
+The former two-panel market pathway block is replaced with a visual three-card section titled “Explore key markets with a proven partner.” The cards present Europe, Africa and Southeast Asia using the existing locally stored regional photographs in `wp-content/uploads/2026/12/raan-regional-slides/`, navy gradient overlays, gold regional symbols, concise descriptions, three service tags and clear CTAs.
+
+- Europe: CTA opens the International Get Started form with `region=Europe` preselected. Supporting tags: Market Entry, Partnerships and Compliance.
+- Africa: CTA links to the separately managed `/africa/` market. Supporting tags: Market Insight, Local Networks and Setup & Growth.
+- Southeast Asia: CTA opens the International Get Started form with `region=Southeast Asia` preselected. Supporting tags: Opportunity Scan, Market Entry and Expansion.
+
+A separate callout beneath the cards reads “Expanding to another market?” and explains that Raa also supports market entry and growth in other jurisdictions worldwide. Its “Discuss Your Market” CTA opens the existing International Get Started form with `region=Other` preselected. This makes clear that the three displayed pathways are not an exhaustive country-coverage claim. No new office, local entity, partner or licensing claims are made.
+
+Responsive layout: three cards on desktop, a single stacked column on tablet and mobile. Cards use existing local image assets; no external image dependencies or new jurisdiction-specific pages were introduced.
+
+Browser QA after implementation: Chromium inspected `/international/` at 1440 × 1000, 900 × 1000, 390 × 844 and 375 × 844. Verified all three cards and local background images, CTA destinations, responsive card stacking, the worldwide-jurisdiction callout, HTTP 200, no horizontal overflow, no failed page responses and no browser JavaScript errors. The Get Started page was opened with Europe, Southeast Asia and Other query values; each corresponding region was preselected. No live enquiry was submitted.
