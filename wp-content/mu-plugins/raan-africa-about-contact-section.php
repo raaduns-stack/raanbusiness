@@ -142,7 +142,15 @@ add_action( 'wp_head', static function () {
         height: 80px;
         flex: 0 0 80px;
         margin: 0 0 38px;
-        background-image: url("https://raanbusiness.com/wp-content/uploads/2026/09/3-1.png");
+        background-image: linear-gradient(90deg, #ff7810 0%, #ff7810 13%, #ffffff 13%, #ffffff 100%);
+        -webkit-mask-image: url("https://raanbusiness.com/wp-content/uploads/2026/09/3-1.png");
+        mask-image: url("https://raanbusiness.com/wp-content/uploads/2026/09/3-1.png");
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: left center;
+        mask-position: left center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
         background-repeat: no-repeat;
         background-position: left center;
         background-size: contain;
