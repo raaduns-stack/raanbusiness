@@ -105,3 +105,8 @@ The International `#ri-markets` section uses a scoped full-viewport breakout fro
 ## International hands-on expansion approach section
 
 The `#ri-process` section in `raan-international-market.php` uses a scoped full-viewport layout: a practical/results-focused explanatory panel with a decorative SVG world map, four image-led process cards (Validate, Localise, Establish, Scale), and a navy differentiator banner. Card imagery reuses local 2026/09 media-library assets. Card CTAs route to the existing `/international/get-started/` form. Desktop uses a left intro column beside a two-by-two card grid; tablet stacks the intro above two columns; mobile stacks all cards and the differentiator content. All CSS remains scoped to `#raan-international`.
+
+
+## International compliance coordination section
+
+`#ri-compliance` in `raan-international-market.php` is a scoped full-viewport navy/gold section. It uses an inline decorative SVG global connection map and four numbered workstream panels covering company establishment/local structuring coordination, registrations and licensing support, local compliance coordination, and jurisdiction-specific professional coordination. It explicitly frames Raa's role as coordinating workstreams and relevant local professionals, not directly providing regulated legal or approval services. Desktop uses a two-column layout with a 2×2 panel grid; tablet stacks the intro above the panel grid; mobile uses a single-column panel stack.
