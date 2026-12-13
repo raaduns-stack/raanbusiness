@@ -186,3 +186,12 @@
 - Completed the production extraction scan: 45/45 URLs returned HTTP 200, with 4,139 distinct source strings and 10,473 page occurrences.
 - Verified that all 16,556 language rows are empty placeholders (4,139 per target language); no provider is configured and no translations were generated or published.
 - Recorded backup, PHP handler, verification and rollback context in docs/TRANSLATEROCKET-PRODUCTION-SCANNER-20261213.md.
+
+## 2026-12-13 — CTO-approved public translation language activation
+
+- Published the configured French (`fr`), Arabic (`ar`), Spanish (`es`) and Portuguese (`pt`) language routes after CTO approval.
+- Cleared TranslateRocket's `offline_languages` setting and changed `serve_mode` to `everyone`; retained `auto_online=0`.
+- Flushed TranslateRocket's cache and verified all four `/[language]/international/` routes return HTTP 200 with the matching HTML language attribute; Arabic also returns RTL direction.
+- Kept all translation providers unconfigured and did not start a translation job.
+- Verified that each target language still has 4,139 empty translation records. Untranslated strings remain in English; public route activation is not completion of translation.
+- Saved the pre-publication settings snapshot under `/var/backups/raanbusiness/production-translaterocket-scanner-20261213/trrocket-settings-before-publication-20261213.json`.
