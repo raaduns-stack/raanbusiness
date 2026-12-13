@@ -132,3 +132,38 @@
 - Retained the approved headline and supporting message.
 - Added primary Get Started and secondary email CTAs plus three benefit items.
 - Browser-tested nine viewport widths, both CTA navigation behaviours, and Africa desktop/mobile regression.
+
+- Specified least-privilege Cloudflare collector authentication: Account Analytics:Read scoped to raanbusiness.com, with server-IP filtering where practical.
+
+## 2026-12-13 — Google Search Console reporting workflow
+
+- Confirmed Windsor.ai's read-only Search Console connection for sc-domain:raanbusiness.com.
+- Recorded the 28-day site-level performance baseline and separate Generative AI metrics; no unsupported prior-period comparison was made because the connected trial exposes only the latest 30 days.
+- Audited existing sitemap records and documented the need to re-submit the repaired canonical sitemap through Search Console itself; the connector is read-only.
+- Recorded the Cloudflare OAuth token-management limitation and the required dashboard-created, least-privilege analytics token.
+
+## 2026-12-13 — Full SEO regression passed
+
+- Re-ran every URL from the production sitemap index after origin load stabilised.
+- All 45 URLs returned HTTP 200 and passed title, H1, single meta description, matching Open Graph description, self-canonical, HTML language and JSON-LD checks.
+- Confirmed no duplicate titles, duplicate descriptions or noindex URLs in the sitemap.
+- Confirmed the International homepage now emits its approved standard meta description.
+
+## 2026-12-13 — Google Site Kit installed for direct WordPress integration
+
+- Created a fresh, checksum-verified database and full document-root backup at /var/backups/raanbusiness/gsc-sitekit-prechange-20261213T081000Z/.
+- Installed and activated Google's official google-site-kit plugin version 1.193.0.
+- Confirmed WordPress REST API returns HTTP 200. Site Kit remains unconfigured pending administrator Google OAuth and domain-property confirmation.
+- Documented use of the existing sc-domain:raanbusiness.com property, Search Console webmasters scope and canonical sitemap submission via the authorized API after consent.
+- Did not configure GA4, Tag Manager, or front-end tracking.
+
+- Post-install checks: Site Kit plugin loads; OAuth remains unauthenticated pending administrator consent. Root, Africa About, Meet the Team and International routes returned HTTP 200 on retry with metadata intact; no Google tag scripts were injected.
+
+
+## 2026-12-13 — International hero first-slide visual refresh
+
+- Restyled only the first slide of the existing International four-slide carousel with the approved global business headline, copy, CTA placement and purple visual treatment.
+- Added layered city imagery using existing local Europe, Africa and Southeast Asia assets, with the existing businesswoman meeting photograph in the foreground.
+- Added the Strategy & Advisory, Technology & Automation and Business Growth indicators.
+- Preserved the existing carousel engine, slide order, autoplay, pause/resume, navigation controls, header, proof strip and all lower sections.
+- Browser-tested nine viewport widths, all slide selectors, autoplay, CTA destinations and Africa desktop/mobile regression.
