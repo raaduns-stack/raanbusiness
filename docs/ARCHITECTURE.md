@@ -110,3 +110,8 @@ The `#ri-process` section in `raan-international-market.php` uses a scoped full-
 ## International compliance coordination section
 
 `#ri-compliance` in `raan-international-market.php` is a scoped full-viewport navy/gold section. It uses an inline decorative SVG global connection map and four numbered workstream panels covering company establishment/local structuring coordination, registrations and licensing support, local compliance coordination, and jurisdiction-specific professional coordination. It explicitly frames Raa's role as coordinating workstreams and relevant local professionals, not directly providing regulated legal or approval services. Desktop uses a two-column layout with a 2×2 panel grid; tablet stacks the intro above the panel grid; mobile uses a single-column panel stack.
+
+
+## International homepage closing CTA
+
+The final `#raan-international .ri-cta` block in `raan-international-market.php` is a full-viewport responsive navy/gold CTA. It uses a two-column editorial layout with an inline decorative SVG globe and route paths, the approved headline and copy, a primary Get Started link, a secondary `mailto:enquiries@raanbusiness.com` link, and three benefit items. Tablet and mobile breakpoints stack the composition and CTAs. No flattened screenshot or remote image dependency is used.
