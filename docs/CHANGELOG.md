@@ -176,3 +176,13 @@
 - Reduced the desktop map height while retaining the existing mobile map height.
 - Preserved the form's configured recipient and sender settings pending CTO confirmation; email delivery was not tested.
 - Added desktop/mobile browser verification requirements to the page specification.
+
+
+## 2026-12-13 — Production canonical translation scanner
+
+- Deployed TranslateRocket 1.8.86 with all four target languages retained offline and English as the only anonymous public language.
+- Added a site-specific PHP 8.1 FastCGI handler for raanbusiness.com, providing DOMDocument, mbstring, curl and XML without changing the shared PHP runtime.
+- Added the RaaDuns-owned canonical scanner, restricted to the approved 43 Africa and 2 International URLs; the United States market, legacy duplicates and archives are excluded.
+- Completed the production extraction scan: 45/45 URLs returned HTTP 200, with 4,139 distinct source strings and 10,473 page occurrences.
+- Verified that all 16,556 language rows are empty placeholders (4,139 per target language); no provider is configured and no translations were generated or published.
+- Recorded backup, PHP handler, verification and rollback context in docs/TRANSLATEROCKET-PRODUCTION-SCANNER-20261213.md.
