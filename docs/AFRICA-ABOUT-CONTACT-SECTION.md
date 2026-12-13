@@ -3,35 +3,65 @@
 **Route:** `/africa/about/`  
 **WordPress page:** 1691 (`About`)  
 **Elementor section:** `511a5fa`  
+**Design reference:** CTO-supplied `Raa Business Solutions Contact Mockup(1).webp`  
 **Implementation date:** 13 December 2026
 
 ## Scope
 
-This change redesigns only the final Contact / Request a Quote section immediately before the Africa footer. It does not modify the About page header, preceding content, Meet the Team section, footer template, shared market header, or other market routes.
+This update reproduces the supplied contact/quote composition in the final section immediately before the Africa footer. It does not change the shared site header, market selector, previous About sections, Meet the Team portraits, footer template or other market pages.
 
-## Presentation
+## Desktop presentation
 
-- Desktop: two-column contact panel and quote form.
-- Tablet and mobile: stacked panels with full-width form controls.
-- Brand palette: navy `#102b4c`, orange `#f39a1e`, light neutral background.
-- Contact-panel image: existing Media Library attachment 102, `Hero-Skyline-1024x768.jpg`.
-- All CSS is scoped to page ID 1691 and Elementor section ID `511a5fa`.
+- Pale lavender/white outer field with a fine white frame and rounded corners.
+- Two-column composition, with the contact panel slightly wider than the quote card.
+- Left panel: deep navy base, existing white Raa logo at the upper left, orange curved upper-right accent and orange lower-right diagonal accent.
+- Night-time city skyline image blended into the lower-right of the navy panel with a navy fade.
+- Contact content: orange uppercase kicker and rule, “Let's Talk About Your Business” headline with orange second line, supporting copy, orange email/telephone icon tiles and outlined support CTA with arrow.
+- Right panel: raised white-to-lavender quote card with a document icon and divider, “Request a Quote” heading, supporting copy, full-width form fields and orange gradient submit button.
 
-## Elementor content and form contract
+## Mobile presentation
 
-The existing Elementor form widget ID `4a4f7fa` is retained. Existing field IDs `name`, `email` and `message` are preserved; email remains the only required field as in the prior configuration. The submit label is updated to “Request a Quote”. Field placeholders are made more descriptive and all three controls stack vertically.
+- Single-column stack: navy contact card followed by quote card.
+- Use the existing site header logo; do not repeat the logo or desktop skyline image inside the compact contact card.
+- Retain the small orange upper corner accent on the contact card.
+- Use compact typography, contact rows, controls and spacing to match the approved phone mockup.
+- Keep every input and the submit button full-width with no horizontal page overflow.
+- Hide the floating WhatsApp control only while this contact section is visible; show it again when visitors scroll away.
 
-The primary notification recipient is aligned to `enquiries@raanbusiness.com`. The existing secondary notification recipient, `raadubssoftwares@gmail.com`, is retained. Sender identity, subjects, reply-to settings, validation messages, and Elementor form processing are otherwise preserved.
+## Assets
 
-The left contact panel displays `enquiries@raanbusiness.com` and the existing telephone number `+234 902 587 4439`. The “Reach Out For Support” CTA retains its existing Contact page destination. The existing floating WhatsApp control is temporarily hidden only while this section is visible, preventing it from obscuring the message field; it reappears when the visitor scrolls away. Form placeholders are “Enter your name”, “Enter your email address” and “Tell us about your business needs...”.
+- Existing white Raa logo: `/wp-content/uploads/2026/09/3-1.png`.
+- Night-time skyscraper background: `/wp-content/uploads/2026/12/raan-africa-contact-skyline.webp`.
+- All CSS and the floating-chat visibility guard are scoped to WordPress page 1691 and Elementor section 511a5fa.
 
-## Engineering
+## Contact and form contract
 
-- Page-specific CSS: `wp-content/mu-plugins/raan-africa-about-contact-section.php`.
-- Contact content and Elementor widget settings remain database-managed.
-- No global CSS, theme/vendor files, page template, or other market pages are modified.
-- Production backup: `/var/backups/raanbusiness/20261213T083059Z-africa-about-contact/` (database export and complete site-files archive; SHA-256 manifest verified).
+- Visible email: `enquiries@raanbusiness.com`.
+- Telephone: `+234 902 587 4439`.
+- Support CTA destination: `https://raanbusiness.com/contact/`.
+- Existing Elementor form widget ID: `4a4f7fa`.
+- Existing field IDs: `name`, `email`, `message`.
+- Email remains the only required field, as previously configured.
+- Submit label: `Request a Quote`.
+- Primary notification recipient: `enquiries@raanbusiness.com`.
+- Secondary notification recipient retained: `raadubssoftwares@gmail.com`.
+- Existing sender identity, email subjects, reply-to configuration, validation and Elementor form processing remain unchanged.
 
-## Release validation
+## Browser verification
 
-After deployment, verify PHP syntax, HTTP 200, desktop at 1440 × 900, mobile at 390 × 844 and 375 × 812, no horizontal overflow, form fields and button markup, contact and quote destinations, and unchanged About footer/header. Do not submit a live enquiry as part of visual QA.
+- Desktop at 1440 × 900: contact panel 629 × 737 px; quote card 605 × 658 px.
+- Mobile at 390 × 844: contact card 342 × 319 px; quote card 342 × 384 px.
+- Mobile at 375 × 812: tested with no document-width overflow.
+- Both logo and skyline assets return HTTP 200.
+- Existing header and footer render; one quote form remains on the page; all three original fields remain present.
+- Market selector opens/closes on desktop and mobile. No page JavaScript errors or failed image requests were recorded.
+- WhatsApp control hides during contact-section visibility and returns after leaving the section.
+- No live enquiry was submitted during visual QA.
+
+## Engineering and backup
+
+- Page-scoped implementation: `wp-content/mu-plugins/raan-africa-about-contact-section.php`.
+- Elementor content remains database-managed.
+- Backup before the reference-matching refinement:
+  `/var/backups/raanbusiness/20261213T090646Z-africa-contact-reference-refinement/`
+- Database, previous plugin and complete site-files archive checksums were verified.
