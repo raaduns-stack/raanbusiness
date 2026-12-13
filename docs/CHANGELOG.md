@@ -167,3 +167,12 @@
 - Added the Strategy & Advisory, Technology & Automation and Business Growth indicators.
 - Preserved the existing carousel engine, slide order, autoplay, pause/resume, navigation controls, header, proof strip and all lower sections.
 - Browser-tested nine viewport widths, all slide selectors, autoplay, CTA destinations and Africa desktop/mobile regression.
+
+## 2026-12-13 — Africa Contact Us page visual refresh
+
+- Added a page-scoped MU-plugin for WordPress page 1692 (`/africa/contact/`).
+- Retained the existing Contact hero image and content, both office addresses, public contact details, social links, Elementor form, Abuja map and shared header/footer.
+- Styled the left contact-information panel in navy/orange and the message form as an elevated white/lavender card, preserving desktop field pairs and a single-column mobile layout.
+- Reduced the desktop map height while retaining the existing mobile map height.
+- Preserved the form's configured recipient and sender settings pending CTO confirmation; email delivery was not tested.
+- Added desktop/mobile browser verification requirements to the page specification.
