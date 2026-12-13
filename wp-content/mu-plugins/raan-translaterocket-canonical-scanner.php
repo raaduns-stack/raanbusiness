@@ -179,7 +179,7 @@ final class Raan_TranslateRocket_Canonical_Scanner {
 		$_SERVER['HTTP_HOST'] = 'raan-translation-scan.invalid';
 		$_SERVER['HTTPS']     = 'on';
 		try {
-			$signed = \\TranslateRocket\\Frontend\\GuestScan::for_reader( $urls );
+			$signed = \TranslateRocket\Frontend\GuestScan::for_reader( $urls );
 		} finally {
 			if ( $had_host ) {
 				$_SERVER['HTTP_HOST'] = $old_host;
