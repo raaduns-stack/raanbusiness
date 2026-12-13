@@ -160,3 +160,14 @@ Positioning guardrail: the section describes coordination and facilitation, not 
 Responsive behaviour: full-viewport navy section with desktop two-column composition and 2×2 workstream cards; tablet stacks the explanatory column above the two-column cards; mobile stacks the cards into one column. The map and explanatory scope note remain visible on mobile. All markup and styling are scoped to the International homepage.
 
 Browser QA: live page inspected in Chromium at 1440, 900, 768, 600, 390, 375 and 320 CSS viewport widths. Verified full-viewport section width, all four panels, mobile stacking, no horizontal overflow, HTTP 200, no failed requests and no browser JavaScript errors. Africa regression tested at desktop 1440 and mobile 390. No enquiry was submitted.
+
+
+## International homepage closing CTA — 13 December 2026
+
+The final conversion section is a full-viewport navy and gold composition titled “Let’s make your next market move.” It retains the approved supporting message: “Tell us which jurisdiction you are considering, what you want to achieve and where you need support. We’ll help you define a practical route forward.”
+
+The section uses a responsive editorial split: headline, message and two actions on the left; a decorative inline SVG globe with illuminated jurisdiction connection routes on the right. The globe is vector artwork embedded in the WordPress shortcode, not a flattened screenshot or an external image dependency. The primary CTA, “Plan your market entry”, routes to `/international/get-started/`. The secondary CTA, “Talk to our team”, opens `mailto:enquiries@raanbusiness.com`.
+
+A three-item benefit row closes the message: Multi-jurisdiction perspective; Local partner coordination; Flexible engagement. The layout stacks on tablet and mobile, with CTAs and benefits arranged vertically on narrow screens. The section remains scoped to the International homepage and uses the established navy/gold visual language.
+
+Browser QA: production International homepage opened and visually inspected in Chromium at 1728, 1440, 1100, 900, 768, 600, 390, 375 and 320 CSS viewport widths. Verified full viewport section width, responsive content and globe layout, all three benefit items, no horizontal overflow, HTTP 200, no failed responses and no browser JavaScript errors. The primary CTA was clicked at desktop and mobile widths and reached the existing International Get Started page. The secondary mailto target was verified in the DOM; no email was sent. Africa regression tested at 1440 and 390 widths.
