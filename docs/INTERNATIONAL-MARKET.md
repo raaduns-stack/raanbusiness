@@ -147,3 +147,16 @@ A navy differentiator banner closes the section with “Big Four-level ambition 
 Responsive layout: full-viewport section; desktop two-by-two image-led cards beside the explanatory column; tablet moves the explanatory column above the two-column card grid; mobile stacks the explanatory content, four cards and differentiator banner. At narrow phone widths the differentiator banner uses a single-column list.
 
 Browser QA: live International homepage opened and visually inspected in Chromium at 1440, 900, 768, 600, 390, 375 and 320 CSS viewport widths. Verified all four local images loaded, responsive card and banner layouts, all four CTA links open the existing Get Started page, HTTP 200, no horizontal overflow, no failed responses and no browser JavaScript errors. Africa regression tested at 1440 and 390 widths. No enquiry submitted.
+
+
+## International homepage — The Complexity, Handled (13 December 2026)
+
+The section `#ri-compliance` is a full-viewport navy and gold feature explaining how Raa Business Solutions coordinates the legal, regulatory and compliance workstreams that accompany multi-jurisdiction market entry. It retains the approved core message: “Stay focused on revenue. We help manage the hurdles behind the scenes.” The supporting copy explains that Raa integrates those workstreams into the expansion plan and coordinates relevant support.
+
+The left column contains the headline, concise explanation, decorative SVG global connection map and an explicit scope note: Raa coordinates the right workstreams and relevant local professionals for each jurisdiction. The right column presents four numbered glass-style panels: (01) Company establishment — coordinate company setup and local structuring requirements; (02) Registrations & licensing — coordinate relevant registrations, permits and sector-specific licensing support; (03) Local compliance — help coordinate applicable local compliance requirements and recurring obligations; (04) Professional coordination — coordinate with relevant local professionals and partners to support entry and growth.
+
+Positioning guardrail: the section describes coordination and facilitation, not direct provision of legal advice, legal representation, regulatory approvals or licensed professional services. It does not claim that Raa itself performs these regulated activities. The global map is decorative, not a representation of an established office or delivery presence in every location.
+
+Responsive behaviour: full-viewport navy section with desktop two-column composition and 2×2 workstream cards; tablet stacks the explanatory column above the two-column cards; mobile stacks the cards into one column. The map and explanatory scope note remain visible on mobile. All markup and styling are scoped to the International homepage.
+
+Browser QA: live page inspected in Chromium at 1440, 900, 768, 600, 390, 375 and 320 CSS viewport widths. Verified full-viewport section width, all four panels, mobile stacking, no horizontal overflow, HTTP 200, no failed requests and no browser JavaScript errors. Africa regression tested at desktop 1440 and mobile 390. No enquiry was submitted.
