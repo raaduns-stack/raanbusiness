@@ -30,7 +30,7 @@ This update reproduces the supplied contact/quote composition in the final secti
 
 ## Assets
 
-- Existing white Raa logo: `/wp-content/uploads/2026/09/3-1.png`.
+- Existing Raa logo shape: `/wp-content/uploads/2026/09/3-1.png`, colour-treated in CSS with an orange initial and white wordmark to match the reference.
 - Night-time skyscraper background: `/wp-content/uploads/2026/12/raan-africa-contact-skyline.webp`.
 - All CSS and the floating-chat visibility guard are scoped to WordPress page 1691 and Elementor section 511a5fa.
 
