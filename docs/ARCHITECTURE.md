@@ -115,3 +115,8 @@ The `#ri-process` section in `raan-international-market.php` uses a scoped full-
 ## International homepage closing CTA
 
 The final `#raan-international .ri-cta` block in `raan-international-market.php` is a full-viewport responsive navy/gold CTA. It uses a two-column editorial layout with an inline decorative SVG globe and route paths, the approved headline and copy, a primary Get Started link, a secondary `mailto:enquiries@raanbusiness.com` link, and three benefit items. Tablet and mobile breakpoints stack the composition and CTAs. No flattened screenshot or remote image dependency is used.
+
+
+## International hero first-slide presentation
+
+The first article in the existing four-slide carousel (`.ri-carousel-slide--lead`) is styled as a purple global business hero. It uses the headline and copy approved for the global proposition, native HTML CTA links and feature markers, plus a layered image composition built from existing local media: the businesswoman meeting photo and Europe, Africa and Southeast Asia city images. The carousel JavaScript, slide count/order, 6.5-second autoplay, manual controls, pause/resume control and hidden-document pause are unchanged. Slides 2–4 are unchanged. The existing header, proof strip and lower page sections are outside this change.
