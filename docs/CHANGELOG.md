@@ -85,3 +85,50 @@
 - Clarified the service boundary: Raa coordinates jurisdictional workstreams and relevant local professionals; it does not claim to directly provide legal advice, approvals or licensed professional services.
 - Added responsive desktop, tablet and mobile layouts.
 - Browser-tested seven viewport widths and verified Africa desktop/mobile regression.
+
+## 2026-12-13 — Bot traffic, SEO and LLM discovery foundation
+
+- Added the project specification in `docs/BOT-LLM-DISCOVERY.md` and linked it from the repository README.
+- Added `raan_market` taxonomy and explicitly classified 43 Africa pages, 11 Africa articles and 2 International pages; US remains empty and unclassified published records are excluded.
+- Implemented master and market XML sitemaps, repaired `/wp-sitemap.xml` through a compatibility alias and updated virtual robots.txt.
+- Added global/market LLM directories, market-specific Markdown documents, JSON Feed, RSS 2.0 and Atom 1.0 endpoints with pagination and conditional caching.
+- Added editorial SEO descriptions, Open Graph/Twitter metadata, Organization/WebSite/WebPage/BlogPosting/BreadcrumbList JSON-LD and noindex enforcement for discovery-excluded or unclassified records.
+- Added IndexNow key verification and automatic queued URL notifications. A test submission through the save hook received HTTP 200.
+- Detected 11 byte-identical root-post/Africa-page pairs; canonicalised the root posts to the Africa page copies and set noindex/nofollow without redirects. Excluded the duplicate originals from discovery resources while preserving the original `/feed/` RSS endpoint.
+- Protected repository documentation from public access. Cloudflare bot policies and analytics remain unchanged/pending; AI Training has not been modified.
+- Added type-specific Markdown content URLs (`/content/{market}/pages/...` and `/content/{market}/articles/...`) after detecting duplicate WordPress page/article slugs. All 56 live Markdown documents returned HTTP 200 with matching title after the correction.
+- Production backend endpoints were smoke-tested; canonical sitemap URL validation and desktop/mobile visual regression remain outstanding.
+
+### Discovery platform hardening — 13 December 2026
+
+- Added exact duplicate detection for 11 root-level post records copied byte-for-byte to Africa market pages. Original post URLs remain available but canonicalise to their Africa page copies and carry `noindex,nofollow`; duplicate originals are excluded from discovery resources.
+- Preserved the existing WordPress `/feed/` endpoint after verifying the legacy feed continues to return items. The new market-aware feeds remain deduplicated.
+- Restored sitemap index helpers after a source edit boundary issue and verified XML output via WP-CLI.
+- Added an explicit HTTPS URL helper because the WordPress home option remains HTTP; generated sitemap, LLM and feed links now use HTTPS.
+- Live discovery collection now contains 45 unique indexable URLs (43 Africa, 2 International); US and shared collections are empty until content is approved.
+
+## 2026-12-13 — AI training crawler policy decision
+
+- Recorded the CTO decision to allow AI training crawlers to access public site content.
+- Confirmed Cloudflare ai_training=disabled leaves its training-crawler restriction unset; AI Search and user-initiated retrieval remain separately unrestricted.
+- No unrelated Cloudflare bot controls were changed.
+
+
+## 2026-12-13 — SEO metadata hardening and crawler baseline
+
+- Upgraded the discovery MU-plugin to 0.1.15.
+- Added editable SEO-title overrides that do not change visible page headings.
+- Suppressed Hello Elementor's excerpt-based description output when the discovery layer has an authoritative description, preventing duplicate/conflicting description tags.
+- Corrected five mismatched article descriptions and added market-specific SEO descriptions and titles to both Get Started pages.
+- Restored the standard meta description on the International homepage; the previous exemption had relied on a market implementation that emitted only Open Graph description.
+- Queried Cloudflare GraphQL request aggregates for 6–12 December UTC and recorded verified crawler categories and the distinction between verified bots and user-agent-only claims.
+- The final 45-URL regression was inconclusive because several requests timed out with zero response bytes during elevated host load; repeat after load stabilises.
+
+
+## 2026-12-13 — International homepage closing CTA
+
+- Replaced the plain white CTA card with a full-viewport navy/gold editorial split design.
+- Added inline SVG global visual with connected market routes; no flattened screenshot or external image dependency.
+- Retained the approved headline and supporting message.
+- Added primary Get Started and secondary email CTAs plus three benefit items.
+- Browser-tested nine viewport widths, both CTA navigation behaviours, and Africa desktop/mobile regression.
