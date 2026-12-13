@@ -1,8 +1,8 @@
 # Production Automated Translation Text Scanner Deployment
 
 **Date:** 13 December 2026  
-**Status:** Deployed and verified  
-**Scope:** Automatic source-text extraction only. No translated language has been published.
+**Status:** Scanner deployed; French, Arabic, Spanish and Portuguese routes enabled on 13 December 2026. Translation content remains empty.  
+**Scope:** Canonical source-text extraction and production language-route activation; this does not indicate completion of translations.
 
 ## Deployment summary
 
@@ -77,9 +77,9 @@ Each configured target language has 4,139 placeholder rows:
 
 The 16,556 rows are four empty placeholders per source string. They are not machine translations.
 
-## Public-language safeguards
+## Initial public-language safeguards (at scanner deployment)
 
-Production TranslateRocket settings:
+The following records the state immediately after scanner deployment, before the later CTO publication approval. Production TranslateRocket settings at that point:
 
 - Source language: English.
 - Target languages: French, Arabic, Spanish and Portuguese.
@@ -92,7 +92,7 @@ Production TranslateRocket settings:
 - Provider API keys: blank.
 - Public language list for anonymous visitors: English only.
 
-Verified Africa and International pages return HTTP 200. Requests to the four offline language prefixes resolve back to the corresponding English URL. No target language has been published and no language switcher was enabled through this deployment.
+At that deployment point, Africa and International pages returned HTTP 200, while requests to the four offline language prefixes resolved back to the corresponding English URL. This was the pre-publication state.
 
 ## Backup
 
@@ -106,6 +106,42 @@ The database and archive checksum verification passed. The backup directory is p
 
 The canonical scanner is committed to the `main` branch of `raaduns-stack/raanbusiness`. The production MU plugin is project-owned; TranslateRocket remains a vendor plugin and is not part of the source repository.
 
-## Operational rule
+## Publication control
 
-Publishing or enabling any target language is a separate CTO decision. Source extraction, new-string collection and translation publication must remain separate operations.
+Publishing or enabling any target language requires a separate CTO decision. The CTO subsequently approved publication of the four configured target languages; the activation record follows.
+
+## CTO-approved public language activation — 13 December 2026
+
+The CTO approved publication of French, Arabic, Spanish and Portuguese.
+
+Production settings changed:
+
+- `target_languages`: `fr`, `ar`, `es`, `pt` (unchanged).
+- `offline_languages`: cleared; all four configured targets are online.
+- `serve_mode=everyone` so the language routes are served to public visitors.
+- `auto_online=0` remains unchanged.
+- `active_provider` remains empty; no provider credentials were added.
+- `auto_redirect=0` and `collect_from_visitors=0` remain unchanged.
+- TranslateRocket's cache was flushed after the settings update.
+- No translation job was started.
+
+### Public route validation
+
+The following canonical International page routes returned HTTP 200:
+
+- `/fr/international/` — HTML `lang="fr"`.
+- `/ar/international/` — HTML `lang="ar"` and `dir="rtl"`.
+- `/es/international/` — HTML `lang="es"`.
+- `/pt/international/` — HTML `lang="pt"`.
+
+The English `/international/` route also returned HTTP 200.
+
+### Translation content status
+
+The production database still contains 4,139 translation rows per target language and zero non-empty translations for each of `fr`, `ar`, `es` and `pt`. The language routes are public, but untranslated strings are served in the English source language. Route activation must not be represented as completed translation.
+
+### Pre-publication settings snapshot
+
+`/var/backups/raanbusiness/production-translaterocket-scanner-20261213/trrocket-settings-before-publication-20261213.json`
+
+SHA-256: `c1dd8a93fe0ee614be05415989966233519a136933479aa27a63273158cdd428`
