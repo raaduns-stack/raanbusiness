@@ -76,3 +76,12 @@
 - Added a navy differentiator banner covering senior expertise, execution-focused support and flexible engagement, with the approved Big Four-overhead positioning.
 - Connected all stage CTAs to the existing International Get Started form.
 - Browser-tested seven viewport widths, image loading, CTAs, overflow and JavaScript/network errors; Africa regression-tested desktop and mobile.
+
+
+## 2026-12-13 — International compliance coordination section
+
+- Redesigned `#ri-compliance` as a full-viewport navy/gold editorial section.
+- Added a decorative SVG global-connection map and four numbered workstream panels.
+- Clarified the service boundary: Raa coordinates jurisdictional workstreams and relevant local professionals; it does not claim to directly provide legal advice, approvals or licensed professional services.
+- Added responsive desktop, tablet and mobile layouts.
+- Browser-tested seven viewport widths and verified Africa desktop/mobile regression.
